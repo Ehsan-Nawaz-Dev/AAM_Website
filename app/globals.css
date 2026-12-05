@@ -1,0 +1,427 @@
+@import "tailwindcss";
+
+/* ==================================================================
+   AAM POWER design tokens
+   Carried over from the Figma design system (aam_power_design_system.md):
+   Navy #001949 / #0D2D6C, Crimson #BB001D / #E02932, Alata + Instrument
+   Sans + Red Hat Mono, 4px spacing rhythm, mechanical corner radii.
+   ================================================================== */
+
+@theme {
+  --color-navy-950: #000b24;
+  --color-navy-900: #001949;
+  --color-navy-800: #0d2d6c;
+  --color-navy-700: #183888; /* logo blue */
+  --color-navy-600: #2b4ea3;
+  --color-navy-200: #b2c5ff;
+  --color-navy-100: #dae2ff;
+
+  --color-crimson-700: #93000a;
+  --color-crimson-600: #bb001d;
+  --color-crimson-500: #e02932;
+  --color-crimson-300: #ffb3ae;
+
+  --color-ink: #1a1b20;
+  --color-ink-soft: #444650;
+  --color-ink-faint: #6b6d78;
+  --color-line: #c4c6d2;
+  --color-line-soft: #e1e2ea;
+
+  --color-surface: #faf8ff;
+  --color-surface-low: #f4f3f9;
+  --color-surface-mid: #eeedf3;
+  --color-studio: #e9ecf1;
+
+  --text-display-xl: clamp(3.1rem, 1.55rem + 5.4vw, 6.6rem);
+  --text-display-xl--line-height: 0.95;
+  --text-display-xl--letter-spacing: -0.035em;
+  --text-display: clamp(2.3rem, 1.45rem + 3.1vw, 4.25rem);
+  --text-display--line-height: 1.03;
+  --text-display--letter-spacing: -0.03em;
+  --text-heading: clamp(1.7rem, 1.25rem + 1.35vw, 2.5rem);
+  --text-heading--line-height: 1.1;
+  --text-heading--letter-spacing: -0.02em;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-carousel: cubic-bezier(0.2, 0, 0, 1);
+
+  --animate-marquee: marquee 55s linear infinite;
+}
+
+@theme inline {
+  --font-display: var(--font-alata), "Arial", system-ui, sans-serif;
+  --font-sans: var(--font-instrument), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-redhat-mono), ui-monospace, "Cascadia Mono", monospace;
+}
+
+@layer base {
+  :root {
+    --gutter: clamp(1.125rem, 4vw, 2.75rem);
+    --shell: 82rem;
+    --bleed: calc((100vw - min(100vw, var(--shell) + var(--gutter) * 2)) / 2 + var(--gutter));
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-crimson-600);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-crimson-600);
+    outline-offset: 3px;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  html.scroll-locked {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Layout utilities                                                    */
+/* ------------------------------------------------------------------ */
+
+@utility shell {
+  width: 100%;
+  max-width: calc(var(--shell) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Chamfered corners echo the slope of the AA peaks in the logo. */
+@utility chamfer-tl {
+  clip-path: polygon(var(--cut-x, 2.75rem) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut-y, 4.75rem));
+}
+@utility chamfer-tr {
+  clip-path: polygon(0 0, calc(100% - var(--cut-x, 2.75rem)) 0, 100% var(--cut-y, 4.75rem), 100% 100%, 0 100%);
+}
+@utility chamfer-br {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut-y, 4.75rem)), calc(100% - var(--cut-x, 2.75rem)) 100%, 0 100%);
+}
+@utility chamfer-bl {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--cut-x, 2.75rem) 100%, 0 calc(100% - var(--cut-y, 4.75rem)));
+}
+
+@utility text-outline {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+}
+
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    min-height: 3.25rem;
+    padding: 0 1.6rem;
+    border-radius: 4px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color 0.45s var(--ease-expo),
+      box-shadow 0.45s var(--ease-expo),
+      transform 0.3s var(--ease-expo);
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.6s var(--ease-expo);
+  }
+  .btn .btn-icon {
+    flex: none;
+    font-size: 1.15em;
+    transition: transform 0.5s var(--ease-expo);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  @media (hover: hover) {
+    .btn:hover::before {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+    .btn:hover .btn-icon {
+      transform: translateX(4px);
+    }
+  }
+  .btn:focus-visible::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  .btn-primary {
+    background: var(--color-crimson-600);
+    color: #fff;
+  }
+  .btn-primary::before {
+    background: var(--color-navy-900);
+  }
+
+  .btn-navy {
+    background: var(--color-navy-900);
+    color: #fff;
+  }
+  .btn-navy::before {
+    background: var(--color-crimson-600);
+  }
+
+  .btn-outline {
+    color: var(--color-navy-900);
+    box-shadow: inset 0 0 0 1.5px var(--color-navy-900);
+  }
+  .btn-outline::before {
+    background: var(--color-navy-900);
+  }
+  @media (hover: hover) {
+    .btn-outline:hover {
+      color: #fff;
+    }
+  }
+  .btn-outline:focus-visible {
+    color: #fff;
+  }
+
+  .btn-light {
+    background: #fff;
+    color: var(--color-navy-900);
+  }
+  .btn-light::before {
+    background: var(--color-crimson-600);
+  }
+  @media (hover: hover) {
+    .btn-light:hover {
+      color: #fff;
+    }
+  }
+
+  .btn-ghost-light {
+    color: #fff;
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.4);
+  }
+  .btn-ghost-light::before {
+    background: #fff;
+  }
+  @media (hover: hover) {
+    .btn-ghost-light:hover {
+      color: var(--color-navy-900);
+      box-shadow: inset 0 0 0 1.5px #fff;
+    }
+  }
+
+  .btn-sm {
+    min-height: 2.75rem;
+    padding: 0 1.15rem;
+    font-size: 0.875rem;
+  }
+
+  /* Text link with growing underline */
+  .link-line {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1.5px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.5s var(--ease-expo);
+  }
+  @media (hover: hover) {
+    .link-line:hover {
+      background-size: 100% 1.5px;
+    }
+  }
+  .link-line:focus-visible {
+    background-size: 100% 1.5px;
+  }
+
+  .word-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+  .word {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  /* Studio backdrop for transparent product cut-outs */
+  .studio-backdrop {
+    background:
+      radial-gradient(70% 60% at 50% 42%, #ffffff 0%, rgb(255 255 255 / 0) 70%),
+      linear-gradient(180deg, #f1f3f6 0%, #e6e9ee 100%);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion system — pre-reveal states                                   */
+/* `html.motion` is set before paint by an inline script (only when the */
+/* visitor allows motion). If animation never initialises, the script  */
+/* adds `motion-off` after a timeout so content can never stay hidden. */
+/* ------------------------------------------------------------------ */
+
+html.motion:not(.motion-off) [data-reveal]:not([data-reveal="words"], [data-reveal="stagger"], [data-reveal="image"], [data-reveal="line"]) {
+  opacity: 0;
+}
+html.motion:not(.motion-off) [data-reveal="stagger"] [data-reveal-item] {
+  opacity: 0;
+}
+html.motion:not(.motion-off) [data-reveal="words"] .word {
+  transform: translate3d(0, 112%, 0);
+}
+html.motion:not(.motion-off) [data-reveal="image"] {
+  clip-path: inset(100% 0 0 0);
+}
+html.motion:not(.motion-off) [data-reveal="line"] {
+  transform: scaleX(0);
+}
+html.motion:not(.motion-off) [data-hero] {
+  opacity: 0;
+}
+html.motion:not(.motion-off) [data-hero-line] {
+  transform: translate3d(0, 112%, 0);
+}
+html.motion:not(.motion-off) [data-hero-frame] {
+  clip-path: inset(0 0 0 100%);
+}
+
+/* ------------------------------------------------------------------ */
+/* Loader — only rendered when JS + motion are available; a CSS        */
+/* failsafe removes it even if the animation code never runs.          */
+/* ------------------------------------------------------------------ */
+
+.site-loader {
+  display: none;
+}
+html.motion:not(.loader-skip):not(.motion-off) .site-loader {
+  display: flex;
+  animation: loader-failsafe 0.4s ease 4.2s forwards;
+}
+@keyframes loader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Page transition (applies to client-side navigations between routes) */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.page-transition {
+  animation: page-enter 0.5s var(--ease-expo) both;
+}
+
+/* Native <dialog> backdrop */
+dialog.product-dialog::backdrop {
+  background: rgb(0 11 36 / 0.72);
+  backdrop-filter: blur(6px);
+  animation: backdrop-in 0.35s ease both;
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Brand peaks line drawing */
+[data-peaks] path {
+  stroke-dasharray: 1;
+}
+html.motion:not(.motion-off) [data-peaks="draw"] path {
+  stroke-dashoffset: 1;
+}
+
+/* Keyed content swap (hero caption, technology panel) */
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.swap-in {
+  animation: swap-in 0.8s var(--ease-expo) both;
+}
