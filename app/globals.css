@@ -99,7 +99,30 @@
   --text-mono-sm--letter-spacing: 0.3px;
   --text-mono-sm--font-weight: 500;
 
+  /* Hero carousel accents: brand crimson plus tones sampled from AAM POWER
+     packaging (azure = brake shoe box, gold = Power Plus lining pack). */
+  --color-crimson-100: #fde7e9;
+  --color-crimson-300: #ffb3ae;
+  --color-crimson-500: #e02932;
+  --color-crimson-600: #bb001d;
+  --color-azure-100: #e3f2fd;
+  --color-azure-300: #7cc8f5;
+  --color-azure-500: #0a96e6;
+  --color-azure-600: #0b6fae;
+  --color-gold-100: #fdf0d2;
+  --color-gold-300: #f8c04a;
+  --color-gold-500: #f2a516;
+  --color-gold-600: #a35c00;
+
+  /* Hero headline */
+  --text-display-xl: clamp(3.1rem, 1.55rem + 5.4vw, 6.6rem);
+  --text-display-xl--line-height: 0.95;
+  --text-display-xl--letter-spacing: -0.035em;
+
   /* Motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+  --animate-drift-slow: drift 26s ease-in-out infinite alternate-reverse;
   --ease-state-change: ease-out;
   --ease-carousel-slide: cubic-bezier(0.2, 0, 0, 1);
   --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
@@ -118,6 +141,10 @@
 }
 
 @layer base {
+  :root {
+    --bleed: calc((100vw - min(100vw, 1280px)) / 2 + var(--spacing-gutter-lg));
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -166,6 +193,189 @@
   @media (width >= 48rem) {
     padding-inline: var(--spacing-gutter-lg);
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero carousel                                                       */
+/* ------------------------------------------------------------------ */
+
+/* Chamfered corners echo the slope of the AA peaks in the logo. */
+@utility chamfer-tl {
+  clip-path: polygon(var(--cut-x, 2.75rem) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut-y, 4.75rem));
+}
+@utility chamfer-br {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut-y, 4.75rem)), calc(100% - var(--cut-x, 2.75rem)) 100%, 0 100%);
+}
+
+/* Tones: set on a wrapper, then read with bg-(--tone) / text-(--tone-strong). */
+@utility tone-crimson {
+  --tone: var(--color-crimson-500);
+  --tone-strong: var(--color-crimson-600);
+}
+@utility tone-azure {
+  --tone: var(--color-azure-500);
+  --tone-strong: var(--color-azure-600);
+}
+@utility tone-gold {
+  --tone: var(--color-gold-500);
+  --tone-strong: var(--color-gold-600);
+}
+
+/* Soft colour glow (cheaper than a blur filter). Pair with a tone-* class. */
+@utility glow {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(closest-side, var(--tone), transparent);
+}
+
+@layer components {
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    min-height: 3.25rem;
+    padding: 0 1.6rem;
+    border-radius: 4px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color 0.45s var(--ease-expo),
+      box-shadow 0.45s var(--ease-expo),
+      transform 0.3s var(--ease-expo);
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.6s var(--ease-expo);
+  }
+  .btn .btn-icon {
+    flex: none;
+    font-size: 1.15em;
+    transition: transform 0.5s var(--ease-expo);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  @media (hover: hover) {
+    .btn:hover::before {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+    .btn:hover .btn-icon {
+      transform: translateX(4px);
+    }
+    .btn-outline:hover {
+      color: #fff;
+    }
+  }
+  .btn:focus-visible::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  .btn-primary {
+    background: var(--color-light-secondary);
+    color: #fff;
+  }
+  .btn-primary::before {
+    background: var(--color-light-primary);
+  }
+  .btn-outline {
+    color: var(--color-light-primary);
+    box-shadow: inset 0 0 0 1.5px var(--color-light-primary);
+  }
+  .btn-outline::before {
+    background: var(--color-light-primary);
+  }
+  .btn-outline:focus-visible {
+    color: #fff;
+  }
+
+  /* Text link with growing underline */
+  .link-line {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1.5px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.5s var(--ease-expo);
+  }
+  @media (hover: hover) {
+    .link-line:hover {
+      background-size: 100% 1.5px;
+    }
+  }
+  .link-line:focus-visible {
+    background-size: 100% 1.5px;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4%, -5%, 0) scale(1.12);
+  }
+}
+
+/* Keyed content swap (hero label plate) */
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.swap-in {
+  animation: swap-in 0.8s var(--ease-expo) both;
+}
+
+/* Brand peaks line drawing */
+[data-peaks] path {
+  stroke-dasharray: 1;
+}
+
+/* Intro pre-reveal states. Only while motion is allowed (`reveal`); the
+   boot script adds `hero-off` if the hero never starts, so nothing can
+   stay hidden. */
+html.reveal:not(.hero-off) [data-hero] {
+  opacity: 0;
+}
+html.reveal:not(.hero-off) [data-hero-line] {
+  transform: translate3d(0, 112%, 0);
+}
+html.reveal:not(.hero-off) [data-hero-frame] {
+  clip-path: inset(0 0 0 100%);
+}
+html.reveal:not(.hero-off) [data-peaks="draw"] path {
+  stroke-dashoffset: 1;
 }
 
 @keyframes surface-enter {

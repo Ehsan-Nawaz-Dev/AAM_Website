@@ -31,49 +31,40 @@ export const footerNav: NavItem[] = [
 /* Hero carousel ------------------------------------------------------- */
 
 export type HeroSlide = {
-  /** Product slug, opened by "View Specs". */
+  product: string;
+  /** Product slug, opened by "Explore details". */
   slug: string;
-  badge: string;
-  /** Badge colour, alternating as in the design (secondary / primary). */
-  badgeTone: "secondary" | "primary";
-  title: string;
-  text: string;
   image: StaticImageData;
   alt: string;
-  /** CSS object-position for the cover crop. */
+  /** CSS object-position for responsive cropping. */
   focus: string;
+  callouts: [string, string];
 };
 
 export const heroSlides: HeroSlide[] = [
   {
+    product: "Brake Shoe",
     slug: "brake-shoe",
-    badge: "BRAKING",
-    badgeTone: "secondary",
-    title: "Soft-Braking Brake Shoes",
-    text: "Smoother, more controlled stops from brake shoes made with imported raw material — durable, long-lasting and built to cut replacement and maintenance costs.",
     image: photos.heroBrakeShoe,
     alt: "AAM POWER brake shoes with honeycomb-pattern lining and return springs",
-    focus: "60% 55%",
+    focus: "58% 55%",
+    callouts: ["Soft braking", "Imported raw material"],
   },
   {
-    slug: "flasher-relay",
-    badge: "ELECTRICAL",
-    badgeTone: "primary",
-    title: "2-Pin Electronic LED Flasher Relay",
-    text: "Fixes hyper flashing for a smooth, consistent indicator blink, and makes fitting LED turn-signal bulbs a simple plug-and-play job on most motorcycles.",
-    image: photos.techRelay,
-    alt: "AAM POWER 2-pin LED flasher relay next to its OEM Quality box",
-    focus: "50% 55%",
-  },
-  {
+    product: "Air Filter",
     slug: "air-filter",
-    badge: "FILTRATION",
-    badgeTone: "secondary",
-    title: "Air Filters for 70cc Motorcycles",
-    text: "Efficient filtration and airflow help the engine breathe better and accelerate quicker, while virgin plastic caps ensure a perfect fit in 70cc models.",
-    image: photos.showcaseAirFilter,
-    alt: "AAM POWER air filter standing beside its red AAM POWER air filter box",
-    focus: "50% 55%",
+    image: photos.heroAirFilter,
+    alt: "Close-up of an AAM POWER air filter's pleated element",
+    focus: "50% 40%",
+    callouts: ["Perfect fit in 70cc models", "Quicker acceleration"],
+  },
+  {
+    product: "Clutch & Brake Levers",
+    slug: "levers",
+    image: photos.heroLevers,
+    alt: "Black AAM POWER clutch and brake levers photographed at a low angle",
+    focus: "62% 60%",
+    callouts: ["Enhanced grip", "Smooth, responsive action"],
   },
 ];
 

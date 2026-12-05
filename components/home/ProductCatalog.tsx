@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { catalog } from "@/data/products";
 import { popularFilters, topSelling } from "@/data/content";
 import { productInquiryMessage, whatsappLink } from "@/data/company";
 import { cn } from "@/lib/cn";
 import { Icon } from "@/components/ui/Icon";
 import { ProductCard } from "@/components/products/ProductCard";
-import { SHOW_CATALOG_EVENT } from "@/lib/events";
 
 type View = "top" | "all";
 
@@ -23,16 +22,6 @@ export function ProductCatalog() {
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState<string | null>(null);
   const [view, setView] = useState<View>("top");
-
-  useEffect(() => {
-    const show = () => {
-      setQuery("");
-      setTag(null);
-      setView("all");
-    };
-    window.addEventListener(SHOW_CATALOG_EVENT, show);
-    return () => window.removeEventListener(SHOW_CATALOG_EVENT, show);
-  }, []);
 
   const searching = query.trim() !== "" || tag !== null;
 
@@ -65,7 +54,7 @@ export function ProductCatalog() {
   return (
     <>
       {/* Quick Part Search & Categories */}
-      <section className="page-container pb-gutter-xl" aria-label="Quick part search" data-reveal>
+      <section className="page-container py-gutter-xl" aria-label="Quick part search" data-reveal>
         <div className="flex flex-col justify-between gap-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low p-gutter-lg lg:flex-row lg:items-center">
           <form
             role="search"

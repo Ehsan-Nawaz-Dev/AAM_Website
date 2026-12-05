@@ -47,10 +47,11 @@ export const viewport: Viewport = {
 };
 
 /**
- * Runs before first paint: enables the scroll-reveal hidden state only when
- * motion is allowed, and reveals everything if the observer never starts.
+ * Runs before first paint: enables the scroll-reveal and hero-intro hidden
+ * states only when motion is allowed, and reveals everything if the observer
+ * or the hero animation never starts.
  */
-const bootScript = `(function(){var d=document.documentElement;try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('reveal')}catch(e){}setTimeout(function(){if(!d.classList.contains('reveal-ready'))d.classList.add('reveal-off')},3000)})();`;
+const bootScript = `(function(){var d=document.documentElement;try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('reveal')}catch(e){}setTimeout(function(){if(!d.classList.contains('reveal-ready'))d.classList.add('reveal-off');if(!d.classList.contains('hero-ready'))d.classList.add('hero-off')},3000)})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
