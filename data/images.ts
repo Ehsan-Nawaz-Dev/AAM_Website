@@ -56,7 +56,6 @@ import gallerySpokesPack from "@/assets/images/photos/gallery-spokes-pack.jpg";
 
 /* Brand -------------------------------------------------------------- */
 import logo from "@/assets/brand/logo.png";
-import logoWhite from "@/assets/brand/logo-white.png";
 
 export const cutouts = {
   brakeShoe,
@@ -109,4 +108,4 @@ export const photos = {
   gallerySpokesPack,
 };
 
-export const brand = { logo, logoWhite };
+export const brand = { logo };

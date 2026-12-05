@@ -110,10 +110,10 @@ export function Header() {
         <Link href="/" onClick={handleNav("/")} className="relative z-10 shrink-0" aria-label={`${company.name} — home`} data-header-item>
           <Image
             src={brand.logo}
-            alt={`${company.name} — ${company.tagline}`}
+            alt={company.name}
             preload
-            sizes="200px"
-            className={cn("w-auto transition-[height] duration-500 ease-expo", scrolled ? "h-9 lg:h-10" : "h-10 lg:h-[3.4rem]")}
+            sizes="(min-width: 1024px) 112px, 90px"
+            className={cn("w-auto transition-[height] duration-500 ease-expo", scrolled ? "h-11 lg:h-[3.25rem]" : "h-14 lg:h-[4.25rem]")}
           />
         </Link>
 

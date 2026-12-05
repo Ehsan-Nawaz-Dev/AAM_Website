@@ -8,18 +8,19 @@
  *
  * Sources (override with env vars if the folders move):
  *   AAM_PHOTOS  D:/Docs/AAM PowerPictures (New)
- *   AAM_LOGO    D:/Projects/AAM POWER WEBSIE/Social Website/public/aam-power-logo.png
+ *   AAM_LOGO    D:/OneDrive/UUAM_Oracle/UUAM_Oracle/UUAM/Images/Option 2.jpeg
  *
- * Run:  npm run images
+ * Run:  npm run images          (everything)
+ *       npm run images -- brand (logo, icons and Open Graph image only)
  */
 import sharp from "sharp";
-import { mkdir } from "node:fs/promises";
+import { copyFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PHOTOS = process.env.AAM_PHOTOS ?? "D:/Docs/AAM PowerPictures (New)";
-const LOGO = process.env.AAM_LOGO ?? "D:/Projects/AAM POWER WEBSIE/Social Website/public/aam-power-logo.png";
+const LOGO = process.env.AAM_LOGO ?? "D:/OneDrive/UUAM_Oracle/UUAM_Oracle/UUAM/Images/Option 2.jpeg";
 
 const SRC = {
   final: path.join(PHOTOS, "FINAL PRODUCTS"),
@@ -230,64 +231,99 @@ async function studioCutout(name, dir, file, width = 1000, t0 = 10, t1 = 30) {
 /* Brand assets                                                     */
 /* ---------------------------------------------------------------- */
 
-async function brand() {
-  const logo = await sharp(LOGO).ensureAlpha().trim({ threshold: 2 }).png().toBuffer();
-  await sharp(logo).png({ compressionLevel: 9 }).toFile(path.join(OUT.brand, "logo.png"));
-
-  // Reversed logo for dark backgrounds: blue artwork → white, red swoosh/tagline kept.
-  const { data, info } = await sharp(logo).raw().toBuffer({ resolveWithObject: true });
-  const rev = Buffer.from(data);
-  for (let i = 0; i < info.width * info.height; i++) {
-    const r = data[i * 4], g = data[i * 4 + 1], b = data[i * 4 + 2];
-    if (b > r + 18) {
-      rev[i * 4] = 255;
-      rev[i * 4 + 1] = 255;
-      rev[i * 4 + 2] = 255;
+/**
+ * Lift the logo off its white JPEG background ("colour to alpha" against
+ * white): the background disappears, soft drop shadows stay soft and the
+ * pale bevel highlights keep their shading. Artwork colours are unmixed
+ * from white, never recoloured.
+ */
+async function logoCutout() {
+  const { data, info } = await sharp(LOGO).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width, height } = info;
+  const out = Buffer.alloc(width * height * 4);
+  const FLOOR = 6; // JPEG noise in the white background
+  const OPAQUE = 60; // distance from white at which a pixel is fully opaque
+  let minX = width, minY = height, maxX = 0, maxY = 0;
+  for (let p = 0; p < width * height; p++) {
+    const r = data[p * 3], g = data[p * 3 + 1], b = data[p * 3 + 2];
+    const d = Math.max(255 - r, 255 - g, 255 - b);
+    const a = Math.min(1, Math.max(0, (d - FLOOR) / (OPAQUE - FLOOR)));
+    if (a === 0) continue;
+    const unmix = (c) => Math.max(0, Math.min(255, Math.round(255 - (255 - c) / a)));
+    out[p * 4] = unmix(r);
+    out[p * 4 + 1] = unmix(g);
+    out[p * 4 + 2] = unmix(b);
+    out[p * 4 + 3] = Math.round(a * 255);
+    if (a > 0.1) {
+      const x = p % width, y = (p / width) | 0;
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
     }
   }
-  await sharp(rev, { raw: info }).png({ compressionLevel: 9 }).toFile(path.join(OUT.brand, "logo-white.png"));
+  const pad = 6;
+  const box = {
+    left: Math.max(0, minX - pad),
+    top: Math.max(0, minY - pad),
+    width: Math.min(width, maxX + pad + 1) - Math.max(0, minX - pad),
+    height: Math.min(height, maxY + pad + 1) - Math.max(0, minY - pad),
+  };
+  return { raw: out, info: { width, height, channels: 4 }, box };
+}
 
-  // AA® mark (left part of the logo) for favicons.
-  const markRaw = await sharp(LOGO).ensureAlpha().extract({ left: 25, top: 0, width: 384, height: 152 }).raw().toBuffer({ resolveWithObject: true });
-  const m = markRaw.data, mw = markRaw.info.width;
-  // Erase the sliver of the wordmark's first "A" that intrudes at the top-right.
-  for (let y = 0; y < 118; y++) for (let x = 366; x < mw; x++) m[(y * mw + x) * 4 + 3] = 0;
-  const mark = await sharp(m, { raw: markRaw.info }).trim({ threshold: 2 }).png().toBuffer();
+async function brand() {
+  const cut = await logoCutout();
+  const logo = await sharp(cut.raw, { raw: cut.info }).extract(cut.box).resize({ width: 1000, withoutEnlargement: true }).png().toBuffer();
+  await sharp(logo).png({ compressionLevel: 9 }).toFile(path.join(OUT.brand, "logo.png"));
+
+  // AA® peaks (the top of the stacked logo, above the wordmark) for favicons.
+  const MARK_BOTTOM = 530; // last row of the peaks in the source artwork
+  // (sharp trims before it extracts, so these run as two separate steps)
+  const peaks = await sharp(cut.raw, { raw: cut.info })
+    .extract({ left: cut.box.left, top: cut.box.top, width: cut.box.width, height: MARK_BOTTOM - cut.box.top })
+    .png()
+    .toBuffer();
+  const mark = await sharp(peaks).trim({ background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 40 }).png().toBuffer();
   const markMeta = await sharp(mark).metadata();
-  const sq = Math.round(markMeta.width * 1.08);
+  const sq = Math.round(markMeta.width * 1.06);
   const top = Math.round((sq - markMeta.height) / 2);
+  const left = Math.round((sq - markMeta.width) / 2);
   const markSquare = await sharp(mark)
-    .extend({ top, bottom: sq - markMeta.height - top, left: Math.round((sq - markMeta.width) / 2), right: sq - markMeta.width - Math.round((sq - markMeta.width) / 2), background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .extend({ top, bottom: sq - markMeta.height - top, left, right: sq - markMeta.width - left, background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .png()
     .toBuffer();
   await sharp(markSquare).resize(512, 512).png().toFile(path.join(OUT.app, "icon.png"));
   await sharp(markSquare)
-    .resize(148, 148)
-    .extend({ top: 16, bottom: 16, left: 16, right: 16, background: "#ffffff" })
+    .resize(152, 152)
+    .extend({ top: 14, bottom: 14, left: 14, right: 14, background: "#ffffff" })
     .flatten({ background: "#ffffff" })
     .png()
     .toFile(path.join(OUT.app, "apple-icon.png"));
 
-  // Open Graph image: studio photograph + logo plate.
+  // Open Graph image: logo + headline panel beside a studio photograph.
   const ogPhoto = await sharp(path.join(SRC.studio, "PSX_20190314_121446.jpg")).rotate().resize(760, 630, { fit: "cover", position: "centre" }).toBuffer();
-  const ogLogo = await sharp(logo).resize({ width: 330 }).toBuffer();
+  const ogLogo = await sharp(logo).resize({ width: 290 }).flatten({ background: "#ffffff" }).toBuffer();
   const ogLogoMeta = await sharp(ogLogo).metadata();
+  const LOGO_TOP = 70;
+  const y = LOGO_TOP + ogLogoMeta.height;
   const text = Buffer.from(`<svg width="440" height="630" xmlns="http://www.w3.org/2000/svg">
     <rect width="440" height="630" fill="#ffffff"/>
-    <rect x="55" y="${118 + ogLogoMeta.height + 34}" width="56" height="4" fill="#BB001D"/>
-    <text x="55" y="${118 + ogLogoMeta.height + 92}" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#001949">Power in</text>
-    <text x="55" y="${118 + ogLogoMeta.height + 140}" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#001949">every part.</text>
-    <text x="55" y="560" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#444650">Motorcycle spare parts · Multan, Pakistan</text>
+    <rect x="55" y="${y + 34}" width="56" height="4" fill="#BB001D"/>
+    <text x="55" y="${y + 92}" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#001949">Power in</text>
+    <text x="55" y="${y + 140}" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#001949">every part.</text>
+    <text x="55" y="575" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#444650">Motorcycle spare parts · Multan, Pakistan</text>
   </svg>`);
   await sharp({ create: { width: 1200, height: 630, channels: 3, background: "#ffffff" } })
     .composite([
       { input: text, left: 0, top: 0 },
-      { input: ogLogo, left: 55, top: 118 },
+      { input: ogLogo, left: 55, top: LOGO_TOP },
       { input: ogPhoto, left: 440, top: 0 },
     ])
     .jpeg({ quality: 86, mozjpeg: true })
     .toFile(path.join(OUT.app, "opengraph-image.jpg"));
-  return "logo.png, logo-white.png, icon.png, apple-icon.png, opengraph-image.jpg";
+  await copyFile(path.join(OUT.app, "opengraph-image.jpg"), path.join(OUT.app, "twitter-image.jpg"));
+  return "logo.png, icon.png, apple-icon.png, opengraph-image.jpg, twitter-image.jpg";
 }
 
 /* ---------------------------------------------------------------- */
@@ -295,6 +331,7 @@ async function brand() {
 async function main() {
   await Promise.all(Object.values(OUT).map((d) => mkdir(d, { recursive: true })));
   console.log("Brand:", await brand());
+  if (process.argv[2] === "brand") return;
   for (const [name, dir, file] of CUTOUTS) console.log("Cut-out:", await cutout(name, dir, file));
   console.log("Cut-out:", await studioCutout("wheel-spokes", SRC.photoshop, "IMG_6573_edited.jpg"));
   console.log("Cut-out:", await studioCutout("wheel-spokes-pack", SRC.photoshop, "IMG_6576_edited.jpg"));

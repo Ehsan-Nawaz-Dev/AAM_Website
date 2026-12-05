@@ -70,7 +70,7 @@ export function Loader() {
       aria-hidden="true"
     >
       <div ref={logoRef} className="relative">
-        <Image src={brand.logo} alt="" sizes="260px" className="h-auto w-52 sm:w-64" loading="eager" />
+        <Image src={brand.logo} alt="" sizes="(min-width: 640px) 224px, 176px" className="h-auto w-44 sm:w-56" loading="eager" />
       </div>
       <span className="mt-8 block h-[2px] w-40 overflow-hidden bg-navy-900/10">
         <span ref={barRef} className="block h-full w-full origin-left scale-x-0 bg-spectrum" />

@@ -23,7 +23,10 @@ export function Footer() {
       <div className="shell pt-20 lg:pt-24">
         <div className="grid gap-12 pb-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           <div className="sm:col-span-2 lg:col-span-4">
-            <Image src={brand.logoWhite} alt={`${company.name} — ${company.tagline}`} sizes="220px" className="h-12 w-auto" />
+            {/* The full-colour logo sits on a white plate rather than being recoloured for the dark footer. */}
+            <span className="inline-flex bg-white px-5 py-3.5 chamfer-br [--cut-x:0.9rem] [--cut-y:1.5rem]">
+              <Image src={brand.logo} alt={company.name} sizes="128px" className="h-[4.5rem] w-auto" />
+            </span>
             <p className="mt-6 max-w-sm leading-relaxed">
               {company.mark} makes motorcycle spare parts — from brake shoes and air filters to levers, control cables, flasher relays and
               wheel spokes — in {company.location.city}, {company.location.country}.
