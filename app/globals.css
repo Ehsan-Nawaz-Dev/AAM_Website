@@ -406,6 +406,50 @@ html.reveal:not(.reveal-off) [data-reveal]:not([data-revealed]) {
     transform 240ms var(--ease-surface-enter);
 }
 
+/* Moving product cards ("Top Selling Products"). The track holds two equal
+   copies, so moving it by half its width loops without a seam. */
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee {
+  --marquee-fade: var(--spacing-gutter-md);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--marquee-fade), #000 calc(100% - var(--marquee-fade)), transparent);
+  @media (width >= 48rem) {
+    --marquee-fade: var(--spacing-gutter-lg);
+  }
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 56s) linear infinite;
+}
+.marquee[data-paused] .marquee-track,
+.marquee:has(:focus-visible) .marquee-track {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--marquee-fade);
+    mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .marquee [data-marquee-fill] {
+    display: none;
+  }
+  .marquee li {
+    scroll-snap-align: start;
+  }
+}
+
 /* Product detail dialog */
 dialog.product-dialog[open] .product-dialog-panel {
   animation: surface-enter 240ms var(--ease-surface-enter) both;

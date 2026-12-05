@@ -7,6 +7,7 @@ import { productInquiryMessage, whatsappLink } from "@/data/company";
 import { cn } from "@/lib/cn";
 import { Icon } from "@/components/ui/Icon";
 import { ProductCard } from "@/components/products/ProductCard";
+import { ProductMarquee } from "@/components/products/ProductMarquee";
 
 type View = "top" | "all";
 
@@ -14,16 +15,19 @@ const normalise = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[
 
 /**
  * "Quick Part Search & Categories" + "Top Selling Products" sections of the
- * design. Search and the Popular pills filter the AAM POWER catalog in place;
- * "View Full Catalog" expands the grid to every part.
+ * design. Top sellers move in a continuous strip of cards; search and the
+ * Popular pills filter the AAM POWER catalog in place, and "View Full
+ * Catalog" shows every part in a grid.
  */
 export function ProductCatalog() {
   const searchId = useId();
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState<string | null>(null);
   const [view, setView] = useState<View>("top");
+  const [paused, setPaused] = useState(false);
 
   const searching = query.trim() !== "" || tag !== null;
+  const moving = !searching && view === "top";
 
   const items = useMemo(() => {
     if (searching) {
@@ -133,21 +137,36 @@ export function ProductCatalog() {
               <span>Clear Search</span>
             </button>
           ) : (
-            <button
-              type="button"
-              onClick={() => setView((v) => (v === "all" ? "top" : "all"))}
-              aria-controls="products-grid"
-              aria-expanded={view === "all"}
-              className="inline-flex items-center gap-gutter-xs self-start font-label text-label-lg text-light-primary hover:underline sm:self-auto"
-            >
-              <span>{view === "all" ? "Show Top Selling" : "View Full Catalog"}</span>
-              <Icon name="arrowForward" className="text-[18px]" />
-            </button>
+            <div className="flex items-center gap-gutter-md self-start sm:self-auto">
+              {moving ? (
+                <button
+                  type="button"
+                  onClick={() => setPaused((p) => !p)}
+                  aria-label={paused ? "Play moving products" : "Pause moving products"}
+                  aria-controls="products-grid"
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-light-primary ring-1 ring-light-primary/20 transition-colors duration-120 ease-state-change hover:bg-light-primary hover:text-light-on-primary motion-reduce:hidden"
+                >
+                  <Icon name={paused ? "play" : "pause"} className="text-sm" strokeWidth={2.4} />
+                </button>
+              ) : null}
+              <button
+                type="button"
+                onClick={() => setView((v) => (v === "all" ? "top" : "all"))}
+                aria-controls="products-grid"
+                aria-expanded={view === "all"}
+                className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline"
+              >
+                <span>{view === "all" ? "Show Top Selling" : "View Full Catalog"}</span>
+                <Icon name="arrowForward" className="text-[18px]" />
+              </button>
+            </div>
           )}
         </div>
 
         <div id="products-grid" data-reveal>
-          {items.length > 0 ? (
+          {moving ? (
+            <ProductMarquee items={items} paused={paused} label="Top selling products" />
+          ) : items.length > 0 ? (
             <div key={`${view}-${tag ?? ""}-${searching ? "search" : ""}`} className="grid grid-cols-1 items-stretch gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4">
               {items.map((item, i) => (
                 <ProductCard key={item.id} item={item} index={i} />
