@@ -6,6 +6,7 @@ import { productBySlug, type Product } from "@/data/products";
 import { productInquiryMessage, whatsappLink } from "@/data/company";
 import { gsap, motionEnabled } from "@/lib/motion/gsap";
 import { cn } from "@/lib/cn";
+import { productToneClass } from "@/lib/tones";
 import { Icon } from "@/components/ui/Icon";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
@@ -103,7 +104,7 @@ function ProductDetail({ product, onClose }: { product: Product; onClose: () => 
   const current = images[index];
 
   return (
-    <div className="grid lg:grid-cols-[1.05fr_1fr]">
+    <div className={cn(productToneClass(product.slug), "grid lg:grid-cols-[1.05fr_1fr]")}>
       {/* Gallery */}
       <div className="studio-backdrop relative flex flex-col">
         <div className="relative aspect-[4/3] w-full lg:aspect-auto lg:min-h-[34rem] lg:flex-1">
@@ -128,7 +129,7 @@ function ProductDetail({ product, onClose }: { product: Product; onClose: () => 
               aria-pressed={i === index}
               className={cn(
                 "relative size-16 shrink-0 overflow-hidden rounded-sm bg-white ring-1 transition sm:size-[4.5rem]",
-                i === index ? "ring-2 ring-crimson-600" : "ring-navy-900/10 hover:ring-navy-900/40",
+                i === index ? "ring-2 ring-(--tone-strong)" : "ring-navy-900/10 hover:ring-navy-900/40",
               )}
             >
               <Image src={img.src} alt="" fill sizes="72px" className={img.cutout ? "object-contain p-1.5" : "object-cover"} />
@@ -139,6 +140,7 @@ function ProductDetail({ product, onClose }: { product: Product; onClose: () => 
 
       {/* Details */}
       <div className="relative flex flex-col p-6 sm:p-10 lg:p-12">
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-(--tone) lg:inset-y-0 lg:left-0 lg:right-auto lg:h-auto lg:w-1" />
         <button
           type="button"
           onClick={onClose}
@@ -159,7 +161,7 @@ function ProductDetail({ product, onClose }: { product: Product; onClose: () => 
         <ul className="mt-4 divide-y divide-line-soft border-y border-line-soft">
           {product.features.map((f, i) => (
             <li key={f.title} className="flex gap-4 py-4">
-              <span className="mt-0.5 font-mono text-xs text-crimson-600">{String(i + 1).padStart(2, "0")}</span>
+              <span className="mt-0.5 font-mono text-xs text-(--tone-strong)">{String(i + 1).padStart(2, "0")}</span>
               <div>
                 <p className="font-semibold text-navy-900">{f.title}</p>
                 <p className="mt-1 text-[0.94rem] leading-relaxed text-ink-soft">{f.text}</p>

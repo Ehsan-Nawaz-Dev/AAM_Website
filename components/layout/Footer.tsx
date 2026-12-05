@@ -4,12 +4,22 @@ import { navItems } from "@/data/content";
 import { products } from "@/data/products";
 import { company, socialLinks, whatsappLink } from "@/data/company";
 import { Icon } from "@/components/ui/Icon";
+import { cn } from "@/lib/cn";
+
+/** Each network's own colour on hover. */
+const socialHover: Record<string, string> = {
+  facebook: "hover:bg-[#1877f2]",
+  instagram: "hover:bg-[linear-gradient(45deg,#f09433,#dc2743_50%,#bc1888)]",
+  youtube: "hover:bg-[#ff0000]",
+  whatsapp: "hover:bg-[#1da851]",
+};
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="relative overflow-hidden bg-navy-950 text-white/70" data-inert-when-menu>
+      <div aria-hidden="true" className="h-1 bg-spectrum" />
       <div className="shell pt-20 lg:pt-24">
         <div className="grid gap-12 pb-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           <div className="sm:col-span-2 lg:col-span-4">
@@ -26,7 +36,10 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${company.name} on ${s.name} (opens in a new tab)`}
-                  className="inline-flex size-11 items-center justify-center rounded-full text-white ring-1 ring-white/20 transition hover:bg-white hover:text-navy-950"
+                  className={cn(
+                    "inline-flex size-11 items-center justify-center rounded-full text-white ring-1 ring-white/20 transition hover:text-white hover:ring-transparent",
+                    socialHover[s.id],
+                  )}
                 >
                   <Icon name={s.id} className="text-lg" />
                 </a>

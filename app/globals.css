@@ -20,6 +20,33 @@
   --color-crimson-600: #bb001d;
   --color-crimson-500: #e02932;
   --color-crimson-300: #ffb3ae;
+  --color-crimson-100: #fde7e9;
+
+  /* Accent tones, sampled from AAM POWER packaging and product finishes:
+     azure = brake shoe / bearing boxes, gold = Power Plus lining pack,
+     flame = bearing seals, royal = a brighter step of the logo blue.
+     -600 is the text-safe shade (WCAG AA on white and on its -100 tint). */
+  --color-azure-600: #0b6fae;
+  --color-azure-500: #0a96e6;
+  --color-azure-300: #7cc8f5;
+  --color-azure-100: #e3f2fd;
+
+  --color-gold-600: #a35c00;
+  --color-gold-500: #f2a516;
+  --color-gold-300: #f8c04a;
+  --color-gold-100: #fdf0d2;
+
+  --color-flame-600: #b13a07;
+  --color-flame-500: #f2702a;
+  --color-flame-300: #f9ab7e;
+  --color-flame-100: #fde6d8;
+
+  --color-royal-600: #2448b8;
+  --color-royal-500: #3461de;
+  --color-royal-300: #9db5f5;
+  --color-royal-100: #e4ebfd;
+
+  --color-whatsapp: #25d366;
 
   --color-ink: #1a1b20;
   --color-ink-soft: #444650;
@@ -46,6 +73,8 @@
   --ease-carousel: cubic-bezier(0.2, 0, 0, 1);
 
   --animate-marquee: marquee 55s linear infinite;
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+  --animate-drift-slow: drift 26s ease-in-out infinite alternate-reverse;
 }
 
 @theme inline {
@@ -142,6 +171,59 @@
 }
 @utility chamfer-bl {
   clip-path: polygon(0 0, 100% 0, 100% 100%, var(--cut-x, 2.75rem) 100%, 0 calc(100% - var(--cut-y, 4.75rem)));
+}
+
+/* Tones: set on a wrapper, then read with bg-(--tone), text-(--tone-strong),
+   bg-(--tone-soft) or text-(--tone-light) (for dark backgrounds). */
+@utility tone-crimson {
+  --tone: var(--color-crimson-500);
+  --tone-strong: var(--color-crimson-600);
+  --tone-soft: var(--color-crimson-100);
+  --tone-light: var(--color-crimson-300);
+}
+@utility tone-azure {
+  --tone: var(--color-azure-500);
+  --tone-strong: var(--color-azure-600);
+  --tone-soft: var(--color-azure-100);
+  --tone-light: var(--color-azure-300);
+}
+@utility tone-gold {
+  --tone: var(--color-gold-500);
+  --tone-strong: var(--color-gold-600);
+  --tone-soft: var(--color-gold-100);
+  --tone-light: var(--color-gold-300);
+}
+@utility tone-flame {
+  --tone: var(--color-flame-500);
+  --tone-strong: var(--color-flame-600);
+  --tone-soft: var(--color-flame-100);
+  --tone-light: var(--color-flame-300);
+}
+@utility tone-royal {
+  --tone: var(--color-royal-500);
+  --tone-strong: var(--color-royal-600);
+  --tone-soft: var(--color-royal-100);
+  --tone-light: var(--color-royal-300);
+}
+
+/* Soft colour glow (cheaper than a blur filter). Pair with a tone-* class. */
+@utility glow {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(closest-side, var(--tone), transparent);
+}
+
+/* Brand spectrum: gold → flame → crimson → royal → azure */
+@utility bg-spectrum {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-gold-500),
+    var(--color-flame-500),
+    var(--color-crimson-500),
+    var(--color-royal-500),
+    var(--color-azure-500)
+  );
 }
 
 @utility text-outline {
@@ -313,11 +395,16 @@
     will-change: transform;
   }
 
-  /* Studio backdrop for transparent product cut-outs */
+  /* Studio backdrop for transparent product cut-outs; picks up the
+     surrounding tone (if any) as a soft tint. */
   .studio-backdrop {
     background:
       radial-gradient(70% 60% at 50% 42%, #ffffff 0%, rgb(255 255 255 / 0) 70%),
-      linear-gradient(180deg, #f1f3f6 0%, #e6e9ee 100%);
+      linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--tone-soft, #e6e9ee) 45%, #f3f5f8) 0%,
+        color-mix(in oklab, var(--tone-soft, #e6e9ee) 85%, #e6e9ee) 100%
+      );
   }
 }
 
@@ -369,6 +456,15 @@ html.motion:not(.loader-skip):not(.motion-off) .site-loader {
   to {
     opacity: 0;
     visibility: hidden;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4%, -5%, 0) scale(1.12);
   }
 }
 

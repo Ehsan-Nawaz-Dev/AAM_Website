@@ -8,6 +8,7 @@ import { gsap, ScrollTrigger, motionEnabled } from "@/lib/motion/gsap";
 import { onIntro } from "@/lib/motion/intro";
 import { scrollToHref } from "@/lib/navigation";
 import { cn } from "@/lib/cn";
+import { productToneClass } from "@/lib/tones";
 import { Icon } from "@/components/ui/Icon";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Peaks } from "@/components/ui/Peaks";
@@ -161,6 +162,9 @@ export function Hero() {
       {/* Backdrop: studio light + brand peaks line drawing */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(115%_85%_at_72%_32%,#fbfbfc_0%,#eef0f4_42%,#e1e5eb_100%)]" />
+        <div className="glow tone-azure right-[-14%] top-[-22%] size-[52rem] animate-drift opacity-[0.36] will-change-transform" />
+        <div className="glow tone-gold bottom-[-30%] left-[-16%] size-[46rem] animate-drift-slow opacity-[0.4] will-change-transform" />
+        <div className="glow tone-crimson left-[26%] top-[18%] size-[30rem] animate-drift opacity-[0.1] will-change-transform" />
         <Peaks draw className="absolute -left-[12%] bottom-[-6%] w-[92%] max-w-[78rem] text-navy-900/[0.075]" strokeWidth={1.4} />
         <div className="absolute inset-x-0 bottom-0 h-px bg-navy-900/10" />
       </div>
@@ -210,7 +214,7 @@ export function Hero() {
           <div data-hero className="mt-12 flex items-end gap-4 lg:mt-16" role="group" aria-label="Featured product lines">
             <ol className="grid flex-1 grid-cols-3 gap-3 sm:gap-4">
               {heroSlides.map((s, i) => (
-                <li key={s.slug}>
+                <li key={s.slug} className={productToneClass(s.slug)}>
                   <button
                     type="button"
                     onClick={() => goTo(i)}
@@ -223,7 +227,7 @@ export function Hero() {
                         ref={(el) => {
                           barRefs.current[i] = el;
                         }}
-                        className="absolute inset-0 origin-left scale-x-0 bg-crimson-600"
+                        className="absolute inset-0 origin-left scale-x-0 bg-(--tone)"
                       />
                     </span>
                     <span
@@ -232,7 +236,7 @@ export function Hero() {
                         i === active ? "text-navy-900" : "text-ink-faint group-hover:text-navy-900",
                       )}
                     >
-                      <span className="font-mono text-[0.6875rem]">{String(i + 1).padStart(2, "0")}</span>
+                      <span className={cn("font-mono text-[0.6875rem]", i === active && "text-(--tone-strong)")}>{String(i + 1).padStart(2, "0")}</span>
                       <span className="truncate font-medium">{s.product}</span>
                     </span>
                   </button>
@@ -294,9 +298,10 @@ export function Hero() {
           {/* Product label plate */}
           <div
             data-hero
-            className="absolute bottom-4 left-4 z-10 w-[min(19.5rem,calc(100%-2rem))] bg-white/95 p-5 shadow-[0_24px_50px_-24px_rgb(0_25_73/0.45)] backdrop-blur chamfer-br [--cut-x:1.1rem] [--cut-y:1.9rem] sm:bottom-7 sm:left-7 sm:p-6 lg:-left-8 lg:bottom-12"
+            className="absolute bottom-4 left-4 z-10 w-[min(19.5rem,calc(100%-2rem))] overflow-hidden bg-white/95 p-5 shadow-[0_24px_50px_-24px_rgb(0_25_73/0.45)] backdrop-blur chamfer-br [--cut-x:1.1rem] [--cut-y:1.9rem] sm:bottom-7 sm:left-7 sm:p-6 lg:-left-8 lg:bottom-12"
           >
-            <div key={active} className="swap-in">
+            <span aria-hidden="true" className={cn(productToneClass(slide.slug), "absolute inset-x-0 top-0 h-[3px] bg-(--tone) transition-colors duration-500")} />
+            <div key={active} className={cn(productToneClass(slide.slug), "swap-in")}>
               <p className="flex items-center justify-between font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-ink-faint">
                 <span>Featured line</span>
                 <span>
@@ -307,7 +312,7 @@ export function Hero() {
               <ul className="mt-3 space-y-1.5 text-sm text-ink-soft">
                 {slide.callouts.map((c) => (
                   <li key={c} className="flex items-center gap-2">
-                    <span className="size-1.5 shrink-0 bg-crimson-600" aria-hidden="true" />
+                    <span className="size-1.5 shrink-0 bg-(--tone)" aria-hidden="true" />
                     {c}
                   </li>
                 ))}
@@ -316,7 +321,7 @@ export function Hero() {
                 type="button"
                 onClick={() => openProduct(slide.slug)}
                 aria-haspopup="dialog"
-                className="link-line mt-4 inline-flex items-center gap-2 pb-0.5 text-sm font-semibold text-crimson-600"
+                className="link-line mt-4 inline-flex items-center gap-2 pb-0.5 text-sm font-semibold text-(--tone-strong)"
               >
                 Explore details <Icon name="arrowRight" />
               </button>

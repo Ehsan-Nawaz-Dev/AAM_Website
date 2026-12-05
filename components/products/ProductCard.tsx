@@ -1,17 +1,23 @@
 import Image from "next/image";
 import type { Product } from "@/data/products";
 import { Icon } from "@/components/ui/Icon";
+import { cn } from "@/lib/cn";
+import { productToneClass } from "@/lib/tones";
 import { ExploreButton } from "./ProductDialog";
 
 export function ProductCard({ product, index }: { product: Product; index: number }) {
   return (
     <article
       data-reveal-item
-      className="group relative flex flex-col overflow-hidden rounded-md bg-white ring-1 ring-navy-900/[0.07] transition-[transform,box-shadow] duration-700 ease-expo hover:-translate-y-2 hover:shadow-[0_40px_70px_-40px_rgb(0_25_73/0.45)] focus-within:ring-2 focus-within:ring-crimson-600"
+      className={cn(
+        productToneClass(product.slug),
+        "group relative flex flex-col overflow-hidden rounded-md bg-white ring-1 ring-navy-900/[0.07] transition-[transform,box-shadow] duration-700 ease-expo hover:-translate-y-2 hover:shadow-[0_40px_70px_-40px_rgb(0_25_73/0.45)] focus-within:ring-2 focus-within:ring-(--tone-strong)",
+      )}
     >
       <div className="studio-backdrop relative aspect-[5/4] overflow-hidden">
-        <span className="absolute left-5 top-5 z-[1] font-mono text-xs text-ink-faint">{String(index + 1).padStart(2, "0")}</span>
-        <span className="absolute right-5 top-5 z-[1] rounded-sm bg-white/85 px-2.5 py-1 font-mono text-[0.625rem] uppercase tracking-[0.16em] text-navy-900">
+        <span className="absolute left-5 top-5 z-[1] font-mono text-xs text-(--tone-strong)">{String(index + 1).padStart(2, "0")}</span>
+        <span className="absolute right-5 top-5 z-[1] inline-flex items-center gap-1.5 rounded-sm bg-white/90 px-2.5 py-1 font-mono text-[0.625rem] uppercase tracking-[0.16em] text-navy-900">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-(--tone)" />
           {product.category}
         </span>
         {/* Floor shadow */}
@@ -24,7 +30,7 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
           className="object-contain p-10 transition-transform duration-[900ms] ease-expo will-change-transform group-hover:-translate-y-1.5 group-hover:scale-[1.07] sm:p-12"
         />
-        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-crimson-600 transition-transform duration-700 ease-expo group-hover:scale-x-100" />
+        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-(--tone) transition-transform duration-700 ease-expo group-hover:scale-x-100" />
       </div>
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">
@@ -32,7 +38,7 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
         <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-soft">{product.summary}</p>
         <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${product.name} highlights`}>
           {product.highlights.map((h) => (
-            <li key={h} className="rounded-sm bg-surface-low px-2.5 py-1.5 text-xs font-medium text-navy-800">
+            <li key={h} className="rounded-sm bg-(--tone-soft) px-2.5 py-1.5 text-xs font-medium text-(--tone-strong)">
               {h}
             </li>
           ))}
@@ -41,7 +47,7 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
           <ExploreButton
             slug={product.slug}
             stretched
-            className="inline-flex items-center gap-2 text-sm font-semibold text-navy-900 outline-none transition-colors group-hover:text-crimson-600"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-navy-900 outline-none transition-colors group-hover:text-(--tone-strong)"
           >
             <span className="link-line pb-0.5">Explore Details</span>
             <span className="inline-flex size-8 items-center justify-center rounded-full ring-1 ring-current transition-transform duration-500 ease-expo group-hover:translate-x-1">

@@ -16,6 +16,8 @@ export function Contact() {
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(60%_70%_at_100%_0%,rgb(43_78_163/0.55)_0%,rgb(0_25_73/0)_70%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(45%_55%_at_0%_100%,rgb(187_0_29/0.22)_0%,rgb(0_25_73/0)_70%)]" />
+        <div className="glow tone-azure right-[-10%] top-[-18%] size-[46rem] opacity-[0.22]" />
+        <div className="glow tone-gold bottom-[-20%] left-[30%] size-[30rem] opacity-[0.09]" />
         <Peaks className="absolute -left-[20%] -top-[10%] w-[80%] text-white/[0.05]" />
       </div>
 
@@ -34,7 +36,7 @@ export function Contact() {
 
           <ul data-reveal="stagger" className="mt-12 divide-y divide-white/10 border-y border-white/10">
             <li data-reveal-item className="flex items-start gap-5 py-6">
-              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-sm bg-white/10 text-[1.35rem] text-white">
+              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-sm bg-whatsapp text-[1.35rem] text-navy-950">
                 <Icon name="whatsapp" />
               </span>
               <div>
@@ -45,7 +47,7 @@ export function Contact() {
               </div>
             </li>
             <li data-reveal-item className="flex items-start gap-5 py-6">
-              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-sm bg-white/10 text-[1.35rem] text-white">
+              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-sm bg-azure-300 text-[1.35rem] text-navy-950">
                 <Icon name="mapPin" />
               </span>
               <div>
@@ -57,14 +59,14 @@ export function Contact() {
                   href={company.location.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-crimson-300 hover:text-white"
+                  className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-azure-300 hover:text-white"
                 >
                   Get directions <Icon name="arrowUpRight" />
                 </a>
               </div>
             </li>
             <li data-reveal-item className="flex items-start gap-5 py-6">
-              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-sm bg-white/10 text-[1.35rem] text-white">
+              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-sm bg-gold-300 text-[1.35rem] text-navy-950">
                 <Icon name="message" />
               </span>
               <div>

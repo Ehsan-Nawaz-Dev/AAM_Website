@@ -5,12 +5,18 @@ import { photos } from "@/data/images";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitWords } from "@/components/ui/SplitWords";
 import { Swoosh } from "@/components/ui/Swoosh";
+import { cn } from "@/lib/cn";
+import { cycleToneClass, groupToneClass } from "@/lib/tones";
 
 const rangeChips = ["Braking", "Filtration", "Controls", "Electrical", "Engine", "Wheels", "Security"];
 
 export function BrandIntro() {
   return (
-    <section id="about" data-nav-section="about" aria-labelledby="about-title" className="relative bg-white py-24 sm:py-28 lg:py-36">
+    <section id="about" data-nav-section="about" aria-labelledby="about-title" className="relative isolate overflow-hidden bg-white py-24 sm:py-28 lg:py-36">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="glow tone-azure -left-[18%] top-[38%] size-[46rem] opacity-[0.12]" />
+        <div className="glow tone-gold right-[-14%] top-[-12%] size-[36rem] opacity-[0.14]" />
+      </div>
       <div className="shell">
         {/* Heading row */}
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -28,7 +34,15 @@ export function BrandIntro() {
             </p>
             <ul data-reveal="stagger" className="mt-7 flex flex-wrap gap-2" aria-label="Product categories">
               {rangeChips.map((chip) => (
-                <li key={chip} data-reveal-item className="rounded-sm border border-line px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-navy-900">
+                <li
+                  key={chip}
+                  data-reveal-item
+                  className={cn(
+                    groupToneClass(chip),
+                    "inline-flex items-center gap-2 rounded-sm bg-(--tone-soft) px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-(--tone-strong)",
+                  )}
+                >
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-(--tone)" />
                   {chip}
                 </li>
               ))}
@@ -67,8 +81,10 @@ export function BrandIntro() {
           <div className="flex flex-col pt-6 lg:col-span-5 lg:pt-0">
             <ol data-reveal="stagger" className="divide-y divide-line-soft border-y border-line-soft">
               {aboutPillars.map((p, i) => (
-                <li key={p.title} data-reveal-item className="group grid grid-cols-[auto_1fr] gap-x-5 py-7">
-                  <span className="font-mono text-xs text-crimson-600">{String(i + 1).padStart(2, "0")}</span>
+                <li key={p.title} data-reveal-item className={cn(cycleToneClass(i + 2), "group grid grid-cols-[auto_1fr] gap-x-5 py-7")}>
+                  <span className="inline-flex size-8 items-center justify-center rounded-full bg-(--tone-soft) font-mono text-xs text-(--tone-strong)">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   <div>
                     <p className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-ink-faint">{p.kicker}</p>
                     <h3 className="mt-2 font-display text-[1.5rem] leading-tight text-navy-900">{p.title}</h3>
@@ -78,7 +94,8 @@ export function BrandIntro() {
               ))}
             </ol>
 
-            <figure data-reveal="fade-up" className="mt-10 bg-navy-900 p-7 text-white chamfer-br [--cut-x:1.5rem] [--cut-y:2.6rem] sm:p-9">
+            <figure data-reveal="fade-up" className="relative mt-10 overflow-hidden bg-[linear-gradient(135deg,var(--color-navy-900)_0%,var(--color-navy-800)_55%,var(--color-royal-600)_100%)] p-7 text-white chamfer-br [--cut-x:1.5rem] [--cut-y:2.6rem] sm:p-9">
+              <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-spectrum" />
               <Swoosh className="h-3 w-12 text-crimson-500" />
               <blockquote className="mt-5 font-display text-[1.9rem] leading-tight sm:text-[2.2rem]">
                 <p>“{company.slogan}”</p>

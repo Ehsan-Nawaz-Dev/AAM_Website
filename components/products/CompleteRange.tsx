@@ -6,6 +6,8 @@ import { range } from "@/data/products";
 import { productInquiryMessage, whatsappLink } from "@/data/company";
 import { gsap, ScrollTrigger, motionEnabled } from "@/lib/motion/gsap";
 import { Icon } from "@/components/ui/Icon";
+import { groupToneClass } from "@/lib/tones";
+import { cn } from "@/lib/cn";
 
 /** "View All Products": expands the wider AAM POWER range in place. */
 export function CompleteRange() {
@@ -63,7 +65,7 @@ export function CompleteRange() {
           <h3 className="sr-only">The complete AAM POWER range</h3>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
             {range.map((item) => (
-              <li key={item.name} data-tile className="group relative flex flex-col overflow-hidden rounded-md bg-white ring-1 ring-navy-900/[0.07]">
+              <li key={item.name} data-tile className={cn(groupToneClass(item.group), "group relative flex flex-col overflow-hidden rounded-md bg-white ring-1 ring-navy-900/[0.07]")}>
                 <div className="studio-backdrop relative aspect-square overflow-hidden">
                   <Image
                     src={item.image}
@@ -75,7 +77,10 @@ export function CompleteRange() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col gap-1 p-4">
-                  <p className="font-mono text-[0.625rem] uppercase tracking-[0.16em] text-ink-faint">{item.group}</p>
+                  <p className="flex items-center gap-1.5 font-mono text-[0.625rem] uppercase tracking-[0.16em] text-(--tone-strong)">
+                    <span aria-hidden="true" className="size-1.5 rounded-full bg-(--tone)" />
+                    {item.group}
+                  </p>
                   <p className="font-semibold leading-snug text-navy-900">{item.name}</p>
                   <a
                     href={whatsappLink(productInquiryMessage(item.name))}

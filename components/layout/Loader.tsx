@@ -73,7 +73,7 @@ export function Loader() {
         <Image src={brand.logo} alt="" sizes="260px" className="h-auto w-52 sm:w-64" loading="eager" />
       </div>
       <span className="mt-8 block h-[2px] w-40 overflow-hidden bg-navy-900/10">
-        <span ref={barRef} className="block h-full w-full origin-left scale-x-0 bg-crimson-600" />
+        <span ref={barRef} className="block h-full w-full origin-left scale-x-0 bg-spectrum" />
       </span>
     </div>
   );
