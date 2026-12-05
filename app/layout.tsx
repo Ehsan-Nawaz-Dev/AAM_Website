@@ -3,45 +3,38 @@ import { Alata, Instrument_Sans, Red_Hat_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { Loader } from "@/components/layout/Loader";
-import { MotionProvider } from "@/components/motion/MotionProvider";
+import { RevealObserver } from "@/components/motion/RevealObserver";
 import { company } from "@/data/company";
 
 const alata = Alata({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-alata" });
 const instrument = Instrument_Sans({ subsets: ["latin"], display: "swap", variable: "--font-instrument" });
 const redHatMono = Red_Hat_Mono({ subsets: ["latin"], display: "swap", variable: "--font-redhat-mono" });
 
-const title = "AAM POWER — Motorcycle Spare Parts | Brake Shoes, Air Filters & Levers";
+const title = "AAM Power — Genuine Motorcycle Spare Parts";
 const description =
-  "AAM POWER® makes motorcycle spare parts in Multan, Pakistan — brake shoes, air filters, clutch & brake levers, control cables, LED flasher relays and wheel spokes built for a precise fit and a long working life.";
+  "AAM Power genuine motorcycle spare parts — brake shoes, air filters, control cables, LED flasher relays, clutch & brake levers, wheel spokes and more. Multan, Pakistan.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(company.url),
-  title: { default: title, template: `%s | ${company.name}` },
+  title: { default: title, template: `%s | AAM Power` },
   description,
-  applicationName: company.name,
+  applicationName: "AAM Power",
   keywords: [
-    "AAM POWER",
+    "AAM Power",
     "motorcycle spare parts",
     "brake shoe",
     "motorcycle air filter",
-    "clutch lever",
-    "brake lever",
     "control cables",
     "LED flasher relay",
-    "wheel spokes and nipples",
+    "clutch lever",
+    "brake lever",
+    "wheel spokes",
+    "spark plug",
     "Multan",
     "Pakistan",
   ],
   alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "/",
-    siteName: company.name,
-    title,
-    description,
-    locale: "en_PK",
-  },
+  openGraph: { type: "website", url: "/", siteName: "AAM Power", title, description, locale: "en_PK" },
   twitter: { card: "summary_large_image", title, description },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false, address: false, email: false },
@@ -54,12 +47,10 @@ export const viewport: Viewport = {
 };
 
 /**
- * Runs before first paint:
- *  - `motion`      enables pre-reveal states (skipped for reduced-motion users)
- *  - `loader-skip` skips the loader on repeat visits within the session
- *  - failsafe      reveals everything if the animation system never boots
+ * Runs before first paint: enables the scroll-reveal hidden state only when
+ * motion is allowed, and reveals everything if the observer never starts.
  */
-const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');if(sessionStorage.getItem('aam-loaded'))d.classList.add('loader-skip')}catch(e){}setTimeout(function(){if(!d.classList.contains('motion-ready'))d.classList.add('motion-off')},3500)})();`;
+const bootScript = `(function(){var d=document.documentElement;try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('reveal')}catch(e){}setTimeout(function(){if(!d.classList.contains('reveal-ready'))d.classList.add('reveal-off')},3000)})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -71,22 +62,21 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       suppressHydrationWarning
     >
       <head>
-        <script id="motion-boot" dangerouslySetInnerHTML={{ __html: bootScript }} />
+        <script id="reveal-boot" dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
-      <body>
+      <body className="flex min-h-screen flex-col bg-light-surface font-body text-light-on-surface">
         <a
           href="#main"
-          className="sr-only z-[200] rounded-sm bg-navy-900 px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-50 rounded bg-light-primary px-gutter-md py-gutter-sm font-label text-label-lg text-light-on-primary focus:not-sr-only focus:fixed focus:left-gutter-md focus:top-gutter-md"
         >
           Skip to content
         </a>
-        <Loader />
         <Header />
-        <main id="main" data-inert-when-menu>
+        <main id="main" className="flex-1">
           {children}
         </main>
         <Footer />
-        <MotionProvider />
+        <RevealObserver />
       </body>
     </html>
   );

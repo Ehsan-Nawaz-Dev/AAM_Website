@@ -310,9 +310,9 @@ async function brand() {
   const text = Buffer.from(`<svg width="440" height="630" xmlns="http://www.w3.org/2000/svg">
     <rect width="440" height="630" fill="#ffffff"/>
     <rect x="55" y="${y + 34}" width="56" height="4" fill="#BB001D"/>
-    <text x="55" y="${y + 92}" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#001949">Power in</text>
-    <text x="55" y="${y + 140}" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#001949">every part.</text>
-    <text x="55" y="575" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#444650">Motorcycle spare parts · Multan, Pakistan</text>
+    <text x="55" y="${y + 92}" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#001949">Genuine motorcycle</text>
+    <text x="55" y="${y + 140}" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#001949">spare parts</text>
+    <text x="55" y="575" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#444650">AAM Power · Multan, Pakistan</text>
   </svg>`);
   await sharp({ create: { width: 1200, height: 630, channels: 3, background: "#ffffff" } })
     .composite([

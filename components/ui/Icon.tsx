@@ -1,73 +1,47 @@
 import type { ReactNode, SVGProps } from "react";
 
-/** Lightweight inline icon set (no icon font, no extra requests). */
-
+/**
+ * Inline SVG versions of the Material Symbols (Outlined) used in the design,
+ * so no icon font has to be downloaded.
+ */
 const stroke = {
-  arrowRight: <path d="M4.5 12h15m-6-6 6 6-6 6" />,
-  arrowUpRight: <path d="M7 17 17 7M8.5 7H17v8.5" />,
-  arrowUp: <path d="M12 19.5v-15m-6 6 6-6 6 6" />,
-  arrowDown: <path d="M12 4.5v15m-6-6 6 6 6-6" />,
-  menu: <path d="M3.5 8.5h17M3.5 15.5h17" />,
-  close: <path d="m6 6 12 12M18 6 6 18" />,
-  plus: <path d="M12 5v14M5 12h14" />,
-  minus: <path d="M5 12h14" />,
-  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  arrowForward: <path d="M4.5 12h15m-6-6 6 6-6 6" />,
   chevronLeft: <path d="m14.5 6-6 6 6 6" />,
   chevronRight: <path d="m9.5 6 6 6-6 6" />,
-  chevronDown: <path d="m6 9.5 6 6 6-6" />,
-  mapPin: (
+  menu: <path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17" />,
+  close: <path d="m6 6 12 12M18 6 6 18" />,
+  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  pause: <path d="M9 6.5v11M15 6.5v11" />,
+  search: (
     <>
-      <path d="M12 21s-7-6.1-7-11.4a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z" />
-      <circle cx="12" cy="9.6" r="2.6" />
+      <circle cx="10.5" cy="10.5" r="6" />
+      <path d="m15 15 5 5" />
     </>
   ),
-  navigation: <path d="M3.5 10.8 20.5 3.5l-7.3 17-2.1-8-7.6-1.7Z" />,
-  message: <path d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.1-4.4A8.5 8.5 0 1 1 20.5 12Z" />,
-  shield: (
+  locationOn: (
     <>
-      <path d="M12 3 19 6v5.6c0 4.3-2.9 7.9-7 9.4-4.1-1.5-7-5.1-7-9.4V6l7-3Z" />
-      <path d="m9 12 2.2 2.2L15.2 10" />
+      <path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11Z" />
+      <circle cx="12" cy="10" r="2.4" />
     </>
   ),
-  layers: (
-    <>
-      <path d="M12 3 2.8 7.8 12 12.6l9.2-4.8L12 3Z" />
-      <path d="m2.8 12.2 9.2 4.8 9.2-4.8M2.8 16.4l9.2 4.8 9.2-4.8" />
-    </>
-  ),
-  target: (
+  public: (
     <>
       <circle cx="12" cy="12" r="8.5" />
-      <circle cx="12" cy="12" r="4.5" />
-      <path d="M12 3.5V1.8M12 22.2v-1.7M3.5 12H1.8M22.2 12h-1.7" />
+      <path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5s1.2-6.1 3.5-8.5Z" />
     </>
   ),
-  clock: (
+  description: (
     <>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 7.5V12l3 2" />
-    </>
-  ),
-  bolt: <path d="M13.2 2.8 5 13.5h6.3l-1 7.7 8.2-10.7h-6.3l1-7.7Z" />,
-  grid: <path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z" />,
-  pause: <path d="M9 6v12M15 6v12" />,
-  instagram: (
-    <>
-      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-      <circle cx="12" cy="12" r="3.9" />
-      <circle cx="17.1" cy="6.9" r=".6" fill="currentColor" />
+      <path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8L14 3.5Z" />
+      <path d="M14 3.5V8h4.5M9 12.5h6M9 16h6" />
     </>
   ),
 } satisfies Record<string, ReactNode>;
 
 const fill = {
   play: <path d="M8 5.5v13l10.5-6.5L8 5.5Z" />,
-  facebook: <path d="M13.6 21.5v-8h2.7l.4-3.2h-3.1V8.3c0-.9.3-1.6 1.6-1.6h1.7V3.8c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.4H7.6v3.2h2.8v8h3.2Z" />,
-  youtube: (
-    <path
-      fillRule="evenodd"
-      d="M23.5 6.5a3 3 0 0 0-2.1-2.1C19.5 3.9 12 3.9 12 3.9s-7.5 0-9.4.5A3 3 0 0 0 .5 6.5 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.5 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.5ZM9.6 15.5 15.8 12 9.6 8.5v7Z"
-    />
+  facebook: (
+    <path d="M13.6 21.5v-8h2.7l.4-3.2h-3.1V8.3c0-.9.3-1.6 1.6-1.6h1.7V3.8c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.4H7.6v3.2h2.8v8h3.2Z" />
   ),
   whatsapp: (
     <path
@@ -79,9 +53,9 @@ const fill = {
 
 export type IconName = keyof typeof stroke | keyof typeof fill;
 
-type IconProps = SVGProps<SVGSVGElement> & { name: IconName; title?: string };
+type IconProps = SVGProps<SVGSVGElement> & { name: IconName };
 
-export function Icon({ name, title, className, strokeWidth = 1.75, ...rest }: IconProps) {
+export function Icon({ name, className, strokeWidth = 1.8, ...rest }: IconProps) {
   const isFill = name in fill;
   const glyph = isFill ? fill[name as keyof typeof fill] : stroke[name as keyof typeof stroke];
   return (
@@ -95,12 +69,10 @@ export function Icon({ name, title, className, strokeWidth = 1.75, ...rest }: Ic
       strokeWidth={isFill ? undefined : strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
-      aria-hidden={title ? undefined : true}
-      role={title ? "img" : undefined}
+      aria-hidden="true"
       focusable="false"
       {...rest}
     >
-      {title ? <title>{title}</title> : null}
       {glyph}
     </svg>
   );

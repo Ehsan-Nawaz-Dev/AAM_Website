@@ -29,6 +29,10 @@ export type Product = {
   description: string;
   features: ProductFeature[];
   highlights: string[];
+  /** Short spec shown as the chip on the product card (from the description document). */
+  chip: string;
+  /** Search tags matched by the "Popular" category pills. */
+  tags: string[];
   note?: string;
   card: ProductImage;
   gallery: ProductImage[];
@@ -61,6 +65,8 @@ export const products: Product[] = [
       },
     ],
     highlights: ["Soft braking", "Imported raw material", "Long-lasting"],
+    chip: "Soft braking",
+    tags: ["brakes"],
     note: "Also packed as AAM Power Plus soft brake lining.",
     card: { src: cutouts.brakeShoe, alt: "Pair of AAM POWER brake shoes with honeycomb-pattern lining and return springs", cutout: true },
     gallery: [
@@ -96,6 +102,8 @@ export const products: Product[] = [
       },
     ],
     highlights: ["Fits 70cc models", "Virgin plastic caps", "Quicker acceleration"],
+    chip: "70cc fit",
+    tags: ["engine"],
     card: { src: cutouts.airFilter, alt: "AAM POWER air filter with pleated orange filter element and black cap", cutout: true },
     gallery: [
       { src: photos.heroAirFilter, alt: "Close-up of an AAM POWER air filter's pleated element and black base" },
@@ -126,6 +134,8 @@ export const products: Product[] = [
       },
     ],
     highlights: ["Enhanced grip", "Smooth action", "Black & chrome"],
+    chip: "Black & chrome",
+    tags: ["brakes", "controls"],
     card: { src: cutouts.levers, alt: "Four AAM POWER clutch and brake levers in black and chrome finishes", cutout: true },
     gallery: [
       { src: photos.heroLevers, alt: "Pair of black AAM POWER clutch and brake levers photographed at a low angle" },
@@ -160,6 +170,8 @@ export const products: Product[] = [
       },
     ],
     highlights: ["2-pin plug & play", "Fixes hyper flashing", "LED ready"],
+    chip: "2-pin LED",
+    tags: ["electrical"],
     card: { src: cutouts.flasherRelay, alt: "AAM POWER 2-pin electronic LED flasher relay", cutout: true },
     gallery: [
       { src: photos.techRelay, alt: "AAM POWER flasher relay beside its blue OEM Quality flasher relay box" },
@@ -193,6 +205,8 @@ export const products: Product[] = [
       },
     ],
     highlights: ["OEM quality", "Fits 70cc bikes", "Smooth control"],
+    chip: "70cc bikes",
+    tags: ["cables"],
     card: { src: cutouts.controlCables, alt: "Coiled bundle of AAM POWER control cables with cable-end nipples", cutout: true },
     gallery: [
       { src: photos.techCables, alt: "Bundle of AAM POWER inner control cables with cable-end nipples" },
@@ -226,6 +240,8 @@ export const products: Product[] = [
       },
     ],
     highlights: ["Machine-made precision", "Polished finish", "Imported material"],
+    chip: "Polished finish",
+    tags: ["wheels"],
     note: "Packed as AAM POWER Delux Wheel Spokes & Nipples.",
     card: { src: cutouts.wheelSpokes, alt: "AAM POWER polished wheel spokes with brass-finish nipples", cutout: true },
     gallery: [
@@ -243,20 +259,57 @@ export const productBySlug = Object.fromEntries(products.map((p) => [p.slug, p])
  * Names are taken from AAM POWER packaging where it appears in the photo,
  * otherwise they plainly describe the part shown. No specifications are given.
  */
-export type RangeItem = { name: string; group: string; image: StaticImageData; alt: string };
+export type RangeItem = { name: string; group: string; summary: string; tags: string[]; image: StaticImageData; alt: string };
 
 export const range: RangeItem[] = [
-  { name: "Ignition Switch", group: "Electrical", image: cutouts.ignitionSwitch, alt: "AAM POWER ignition switch with keys, wiring and box" },
-  { name: "Handle Lock", group: "Security", image: cutouts.handleLock, alt: "AAM POWER handle lock with keys and box" },
-  { name: "Fuel Tank Cap", group: "Security", image: cutouts.fuelTankCap, alt: "AAM POWER chrome lockable fuel tank cap with keys" },
-  { name: "Lever Holder Set", group: "Controls", image: cutouts.leverHolderSet, alt: "AAM POWER lever holder set with handlebar switch and box" },
-  { name: "Bearings", group: "Engine & Wheels", image: cutouts.bearings, alt: "AAM POWER bearings with orange seals beside their box" },
-  { name: "Oil Seals", group: "Engine", image: cutouts.oilSeals, alt: "Set of AAM POWER black oil seals" },
-  { name: "Valve Oil Seal", group: "Engine", image: cutouts.valveOilSeal, alt: "AAM POWER valve oil seals with their pack" },
-  { name: "Piston Kit", group: "Engine", image: cutouts.pistonKit, alt: "AAM POWER piston with pin, rings and circlips" },
-  { name: "Spark Plug", group: "Engine", image: cutouts.sparkPlug, alt: "AAM POWER spark plugs with their box" },
-  { name: "Outer Clutch", group: "Engine", image: cutouts.outerClutch, alt: "AAM POWER outer clutch with its box" },
-  { name: "Magnet Plate", group: "Engine", image: cutouts.magnetPlate, alt: "AAM POWER magnet plate with its box" },
-  { name: "Sprocket Panel", group: "Drive", image: cutouts.sprocketPanel, alt: "AAM POWER sprocket panel with its box" },
-  { name: "Chain & Sprocket", group: "Drive", image: cutouts.chainSprocket, alt: "AAM POWER drive chain with rear and front sprockets" },
+  { name: "Ignition Switch", group: "Electrical", summary: "Ignition switch with keys and wiring, supplied in AAM POWER packaging.", tags: ["electrical", "ignition"], image: cutouts.ignitionSwitch, alt: "AAM POWER ignition switch with keys, wiring and box" },
+  { name: "Handle Lock", group: "Security", summary: "Handle lock with keys, supplied in AAM POWER packaging.", tags: ["security"], image: cutouts.handleLock, alt: "AAM POWER handle lock with keys and box" },
+  { name: "Fuel Tank Cap", group: "Security", summary: "Chrome lockable fuel tank cap, supplied with keys.", tags: ["security"], image: cutouts.fuelTankCap, alt: "AAM POWER chrome lockable fuel tank cap with keys" },
+  { name: "Lever Holder Set", group: "Controls", summary: "Lever holder set with handlebar switch, in AAM POWER packaging.", tags: ["controls"], image: cutouts.leverHolderSet, alt: "AAM POWER lever holder set with handlebar switch and box" },
+  { name: "Bearings", group: "Engine & Wheels", summary: "Bearings with orange seals, supplied in AAM POWER boxes.", tags: ["engine", "wheels"], image: cutouts.bearings, alt: "AAM POWER bearings with orange seals beside their box" },
+  { name: "Oil Seals", group: "Engine", summary: "Set of black oil seals.", tags: ["engine"], image: cutouts.oilSeals, alt: "Set of AAM POWER black oil seals" },
+  { name: "Valve Oil Seal", group: "Engine", summary: "Valve oil seals, supplied in AAM POWER packs.", tags: ["engine"], image: cutouts.valveOilSeal, alt: "AAM POWER valve oil seals with their pack" },
+  { name: "Piston Kit", group: "Engine", summary: "Piston kit with pin, rings and circlips.", tags: ["engine"], image: cutouts.pistonKit, alt: "AAM POWER piston with pin, rings and circlips" },
+  { name: "Spark Plug", group: "Engine", summary: "Spark plugs, supplied in AAM POWER boxes.", tags: ["ignition", "engine"], image: cutouts.sparkPlug, alt: "AAM POWER spark plugs with their box" },
+  { name: "Outer Clutch", group: "Engine", summary: "Outer clutch, supplied in an AAM POWER box.", tags: ["engine"], image: cutouts.outerClutch, alt: "AAM POWER outer clutch with its box" },
+  { name: "Magnet Plate", group: "Engine", summary: "Magnet plate, supplied in an AAM POWER box.", tags: ["electrical", "engine"], image: cutouts.magnetPlate, alt: "AAM POWER magnet plate with its box" },
+  { name: "Sprocket Panel", group: "Drive", summary: "Sprocket panel, supplied in an AAM POWER box.", tags: ["drive"], image: cutouts.sprocketPanel, alt: "AAM POWER sprocket panel with its box" },
+  { name: "Chain & Sprocket", group: "Drive", summary: "Drive chain with front and rear sprockets.", tags: ["drive"], image: cutouts.chainSprocket, alt: "AAM POWER drive chain with rear and front sprockets" },
+];
+
+/* Catalog --------------------------------------------------------------- */
+
+/** One card in the home page product grid / search results. */
+export type CatalogItem = {
+  id: string;
+  name: string;
+  /** Category label shown in the mono slot of the card. */
+  category: string;
+  chip?: string;
+  summary: string;
+  image: ProductImage;
+  tags: string[];
+  /** Set for documented product lines: "View Specs" opens their details. */
+  slug?: string;
+};
+
+export const catalog: CatalogItem[] = [
+  ...products.map((p) => ({
+    id: p.slug,
+    name: p.name,
+    category: p.category,
+    chip: p.chip,
+    summary: p.summary,
+    image: p.card,
+    tags: p.tags,
+    slug: p.slug,
+  })),
+  ...range.map((r) => ({
+    id: r.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    name: r.name,
+    category: r.group,
+    summary: r.summary,
+    image: { src: r.image, alt: r.alt, cutout: true },
+    tags: r.tags,
+  })),
 ];
