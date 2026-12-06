@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { brand } from "@/data/images";
 import { navItems } from "@/data/content";
 import { company } from "@/data/company";
@@ -13,8 +14,15 @@ const linkBase = "inline-flex items-center rounded px-gutter-sm py-gutter-sm fon
 const linkIdle = "text-light-on-surface-variant transition-colors duration-120 ease-state-change hover:bg-light-surface-container-low hover:text-light-primary";
 const linkActive = "bg-light-surface-container-low text-light-primary";
 
+/** True when `href` is the current page; in-page links ("/#contact") never are. */
+function isCurrent(href: string, pathname: string): boolean {
+  if (href.includes("#")) return false;
+  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+}
+
 /** Shared site header (design: aam_power_home → "Shared Site Header"). */
 export function Header() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -48,16 +56,14 @@ export function Header() {
         </Link>
 
         <nav className="hidden items-center gap-gutter-xs lg:flex" aria-label="Primary Navigation">
-          {navItems.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              aria-current={item.current ? "page" : undefined}
-              className={cn(linkBase, item.current ? linkActive : linkIdle)}
-            >
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const current = isCurrent(item.href, pathname);
+            return (
+              <Link key={item.label} href={item.href} prefetch={item.prefetch} aria-current={current ? "page" : undefined} className={cn(linkBase, current ? linkActive : linkIdle)}>
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-gutter-sm lg:hidden">
@@ -82,20 +88,24 @@ export function Header() {
         className="border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-md lg:hidden"
       >
         <nav className="flex flex-col gap-gutter-xs" aria-label="Mobile Navigation">
-          {navItems.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              aria-current={item.current ? "page" : undefined}
-              className={cn(
-                "rounded px-gutter-md py-gutter-sm font-label text-label-lg",
-                item.current ? linkActive : "text-light-on-surface-variant hover:bg-light-surface-container-low",
-              )}
-            >
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const current = isCurrent(item.href, pathname);
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                prefetch={item.prefetch}
+                onClick={() => setOpen(false)}
+                aria-current={current ? "page" : undefined}
+                className={cn(
+                  "rounded px-gutter-md py-gutter-sm font-label text-label-lg",
+                  current ? linkActive : "text-light-on-surface-variant hover:bg-light-surface-container-low",
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
       </div>
     </header>

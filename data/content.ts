@@ -8,24 +8,29 @@ import { photos } from "./images";
  * AAM POWER product photography.
  */
 
-export type NavItem = { label: string; href: string; current?: boolean };
+export type NavItem = {
+  label: string;
+  href: string;
+  /** Set to false for pages that are not built yet, so the link is not prefetched (a 404). */
+  prefetch?: false;
+};
 
 /** Primary navigation (design order, without the dealer section). */
 export const navItems: NavItem[] = [
-  { label: "Home", href: "/", current: true },
-  { label: "Products", href: "/#products" },
-  { label: "About", href: "/about" },
-  { label: "Feedback", href: "/feedback" },
-  { label: "Follow Us", href: "/follow-us" },
+  { label: "Home", href: "/" },
+  { label: "Products", href: "/products" },
+  { label: "About", href: "/about", prefetch: false },
+  { label: "Feedback", href: "/feedback", prefetch: false },
+  { label: "Follow Us", href: "/follow-us", prefetch: false },
   { label: "Contact Us", href: "/#contact" },
-  { label: "User Area", href: "/user-area" },
+  { label: "User Area", href: "/user-area", prefetch: false },
 ];
 
 /** Footer "Navigation" column. */
 export const footerNav: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "View Products", href: "/#products" },
-  { label: "User Area", href: "/user-area" },
+  { label: "View Products", href: "/products" },
+  { label: "User Area", href: "/user-area", prefetch: false },
 ];
 
 /* Hero carousel ------------------------------------------------------- */
@@ -78,5 +83,18 @@ export const popularFilters = [
   { label: "Brakes", tag: "brakes" },
 ] as const;
 
-/** Product slugs shown in the "Top Selling Products" grid, in order. */
+/** Category chips on the products page (design labels first, then the rest of the range). */
+export const catalogFilters = [
+  { label: "Electrical", tag: "electrical" },
+  { label: "Ignition", tag: "ignition" },
+  { label: "Cables & Wires", tag: "cables" },
+  { label: "Brakes", tag: "brakes" },
+  { label: "Engine", tag: "engine" },
+  { label: "Controls", tag: "controls" },
+  { label: "Wheels", tag: "wheels" },
+  { label: "Drive", tag: "drive" },
+  { label: "Security", tag: "security" },
+] as const;
+
+/** Product slugs shown in the "Top Selling Products" strip, in order. */
 export const topSelling = ["brake-shoe", "control-cables", "flasher-relay", "air-filter"];

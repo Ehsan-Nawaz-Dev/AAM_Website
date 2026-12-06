@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { RevealObserver } from "@/components/motion/RevealObserver";
+import { ProductDialogProvider } from "@/components/products/ProductDialog";
 import { company } from "@/data/company";
 
 const alata = Alata({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-alata" });
@@ -51,7 +52,7 @@ export const viewport: Viewport = {
  * states only when motion is allowed, and reveals everything if the observer
  * or the hero animation never starts.
  */
-const bootScript = `(function(){var d=document.documentElement;try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('reveal')}catch(e){}setTimeout(function(){if(!d.classList.contains('reveal-ready'))d.classList.add('reveal-off');if(!d.classList.contains('hero-ready'))d.classList.add('hero-off')},3000)})();`;
+const bootScript = `(function(){var d=document.documentElement;try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('reveal')}catch(e){}setTimeout(function(){if(!d.classList.contains('reveal-ready'))d.classList.add('reveal-off');if(!d.classList.contains('hero-ready')&&document.querySelector('[data-hero]'))d.classList.add('hero-off')},3000)})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -73,9 +74,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <Header />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
+        <ProductDialogProvider>
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+        </ProductDialogProvider>
         <Footer />
         <RevealObserver />
       </body>

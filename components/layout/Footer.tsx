@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { footerNav } from "@/data/content";
 import { company, socialLinks, whatsappLink } from "@/data/company";
 import { Icon } from "@/components/ui/Icon";
@@ -22,9 +23,9 @@ export function Footer() {
         <nav className="flex flex-col gap-gutter-xs" aria-label="Footer Navigation">
           <span className="mb-gutter-xs font-label text-label-lg">Navigation</span>
           {footerNav.map((item) => (
-            <a key={item.label} href={item.href} className="self-start font-body text-body-md opacity-80 hover:opacity-100">
+            <Link key={item.label} href={item.href} prefetch={item.prefetch} className="self-start font-body text-body-md opacity-80 hover:opacity-100">
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 

@@ -1,4 +1,3 @@
-import { ProductDialogProvider } from "@/components/products/ProductDialog";
 import { Hero } from "@/components/home/Hero";
 import { ProductCatalog } from "@/components/home/ProductCatalog";
 import { company, socialLinks } from "@/data/company";
@@ -27,10 +26,10 @@ const jsonLd = {
 
 export default function HomePage() {
   return (
-    <ProductDialogProvider>
+    <>
       <Hero />
       <ProductCatalog />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-    </ProductDialogProvider>
+    </>
   );
 }
