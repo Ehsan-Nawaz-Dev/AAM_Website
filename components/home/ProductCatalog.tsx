@@ -6,6 +6,7 @@ import { catalog } from "@/data/products";
 import { popularFilters, topSelling } from "@/data/content";
 import { productInquiryMessage, whatsappLink } from "@/data/company";
 import { cn } from "@/lib/cn";
+import { tagToneClass } from "@/lib/tones";
 import { Icon } from "@/components/ui/Icon";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ProductMarquee } from "@/components/products/ProductMarquee";
@@ -100,12 +101,14 @@ export function ProductCatalog() {
                   aria-controls="products-grid"
                   onClick={() => setTag(pressed ? null : f.tag)}
                   className={cn(
-                    "rounded-full border px-gutter-md py-gutter-xs font-label text-label-sm transition-colors duration-120 ease-state-change",
+                    tagToneClass(f.tag),
+                    "inline-flex items-center gap-1.5 rounded-full border px-gutter-md py-gutter-xs font-label text-label-sm transition-colors duration-120 ease-state-change",
                     pressed
                       ? "border-light-primary bg-light-primary text-light-on-primary"
-                      : "border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary",
+                      : "border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-(--tone) hover:bg-(--tone-soft)",
                   )}
                 >
+                  <span aria-hidden="true" className={cn("size-2 shrink-0 rounded-full", pressed ? "bg-white" : "bg-(--tone)")} />
                   {f.label}
                 </button>
               );

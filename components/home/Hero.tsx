@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { heroSlides } from "@/data/content";
 import { company } from "@/data/company";
 import { gsap, ScrollTrigger, motionEnabled } from "@/lib/motion/gsap";
@@ -178,9 +179,9 @@ export function Hero() {
               <span>Explore Our Products</span>
               <Icon name="arrowForward" className="btn-icon" />
             </a>
-            <a href="/about" className="btn btn-outline">
+            <Link href="/about" className="btn btn-outline">
               <span>Discover {company.name}</span>
-            </a>
+            </Link>
           </div>
 
           {/* Slide rail */}

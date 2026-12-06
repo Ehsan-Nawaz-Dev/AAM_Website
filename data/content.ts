@@ -8,29 +8,25 @@ import { photos } from "./images";
  * AAM POWER product photography.
  */
 
-export type NavItem = {
-  label: string;
-  href: string;
-  /** Set to false for pages that are not built yet, so the link is not prefetched (a 404). */
-  prefetch?: false;
-};
+export type NavItem = { label: string; href: string };
 
 /** Primary navigation (design order, without the dealer section). */
 export const navItems: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/products" },
-  { label: "About", href: "/about", prefetch: false },
-  { label: "Feedback", href: "/feedback", prefetch: false },
-  { label: "Follow Us", href: "/follow-us", prefetch: false },
-  { label: "Contact Us", href: "/#contact" },
-  { label: "User Area", href: "/user-area", prefetch: false },
+  { label: "About", href: "/about" },
+  { label: "Feedback", href: "/feedback" },
+  { label: "Follow Us", href: "/follow-us" },
+  { label: "Contact Us", href: "/contact" },
+  { label: "User Area", href: "/user-area" },
 ];
 
-/** Footer "Navigation" column. */
+/** Footer "Navigation" column (Contact Us takes the design's dealer link slot). */
 export const footerNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "View Products", href: "/products" },
-  { label: "User Area", href: "/user-area", prefetch: false },
+  { label: "Contact Us", href: "/contact" },
+  { label: "User Area", href: "/user-area" },
 ];
 
 /* Hero carousel ------------------------------------------------------- */

@@ -11,6 +11,7 @@ export function Footer() {
 
   return (
     <footer className="bg-light-inverse-surface text-light-inverse-on-surface">
+      <div aria-hidden="true" className="brand-stripe h-1" />
       <div className="page-container grid grid-cols-1 gap-gutter-xl py-gutter-xl md:grid-cols-3">
         <div className="flex flex-col gap-gutter-sm">
           <span className="font-headline text-title-lg">{company.name}</span>
@@ -23,13 +24,13 @@ export function Footer() {
         <nav className="flex flex-col gap-gutter-xs" aria-label="Footer Navigation">
           <span className="mb-gutter-xs font-label text-label-lg">Navigation</span>
           {footerNav.map((item) => (
-            <Link key={item.label} href={item.href} prefetch={item.prefetch} className="self-start font-body text-body-md opacity-80 hover:opacity-100">
+            <Link key={item.label} href={item.href} className="self-start font-body text-body-md opacity-80 hover:opacity-100">
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div id="contact" className="flex flex-col gap-gutter-xs">
+        <div className="flex flex-col gap-gutter-xs">
           <span className="mb-gutter-xs font-label text-label-lg">Connect</span>
           <a
             href={company.location.mapsUrl}

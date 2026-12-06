@@ -114,6 +114,17 @@
   --color-gold-500: #f2a516;
   --color-gold-600: #a35c00;
 
+  /* Darker tone inks for text on the 100 tints (4.5:1 or better). */
+  --color-crimson-700: #9b0018;
+  --color-azure-700: #0a5a8f;
+  --color-gold-700: #7a4500;
+
+  /* Platform colours, used only on each platform's own icon tile. */
+  --color-facebook: #1877f2;
+  --color-instagram: #d62976;
+  --color-youtube: #ff0000;
+  --color-whatsapp: #15803d;
+
   /* Hero headline */
   --text-display-xl: clamp(3.1rem, 1.55rem + 5.4vw, 6.6rem);
   --text-display-xl--line-height: 0.95;
@@ -207,18 +218,47 @@
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut-y, 4.75rem)), calc(100% - var(--cut-x, 2.75rem)) 100%, 0 100%);
 }
 
-/* Tones: set on a wrapper, then read with bg-(--tone) / text-(--tone-strong). */
+/* Tones: set on a wrapper, then read with bg-(--tone), text-(--tone-strong),
+   bg-(--tone-soft) for tinted surfaces and text-(--tone-ink) on those tints. */
 @utility tone-crimson {
   --tone: var(--color-crimson-500);
   --tone-strong: var(--color-crimson-600);
+  --tone-soft: var(--color-crimson-100);
+  --tone-ink: var(--color-crimson-700);
 }
 @utility tone-azure {
   --tone: var(--color-azure-500);
   --tone-strong: var(--color-azure-600);
+  --tone-soft: var(--color-azure-100);
+  --tone-ink: var(--color-azure-700);
 }
 @utility tone-gold {
   --tone: var(--color-gold-500);
   --tone-strong: var(--color-gold-600);
+  --tone-soft: var(--color-gold-100);
+  --tone-ink: var(--color-gold-700);
+}
+@utility tone-navy {
+  --tone: var(--color-light-primary-container);
+  --tone-strong: var(--color-light-primary);
+  --tone-soft: var(--color-light-on-primary-container);
+  --tone-ink: var(--color-light-primary);
+}
+
+/* Four-colour brand stripe (navy, crimson, azure, gold). */
+@utility brand-stripe {
+  background: linear-gradient(
+    90deg,
+    var(--color-light-primary-container) 0 25%,
+    var(--color-crimson-500) 25% 50%,
+    var(--color-azure-500) 50% 75%,
+    var(--color-gold-500) 75% 100%
+  );
+}
+
+/* Product photo well tinted with the item's tone. */
+@utility tone-well {
+  background: linear-gradient(155deg, var(--tone-soft) 0%, var(--color-light-surface-container-low) 72%);
 }
 
 /* Soft colour glow (cheaper than a blur filter). Pair with a tone-* class. */

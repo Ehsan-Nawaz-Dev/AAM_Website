@@ -5,6 +5,7 @@ import { catalog } from "@/data/products";
 import { catalogFilters } from "@/data/content";
 import { productInquiryMessage, whatsappLink } from "@/data/company";
 import { cn } from "@/lib/cn";
+import { tagToneClass } from "@/lib/tones";
 import { Icon } from "@/components/ui/Icon";
 import { CatalogCard } from "./CatalogCard";
 
@@ -19,7 +20,7 @@ const sortOptions: { value: Sort; label: string }[] = [
 const normalise = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim();
 
 const chipBase =
-  "inline-flex min-h-9 items-center rounded-full border px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-120 ease-state-change";
+  "inline-flex min-h-9 items-center gap-gutter-xs rounded-full border px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-120 ease-state-change";
 
 /**
  * Search, sort and category filters over the AAM POWER catalog
@@ -117,11 +118,13 @@ export function CatalogBrowser() {
                 onClick={() => setTag(f.tag === null || pressed ? null : f.tag)}
                 className={cn(
                   chipBase,
+                  f.tag && tagToneClass(f.tag),
                   pressed
                     ? "border-transparent bg-light-primary text-light-on-primary"
-                    : "border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container",
+                    : "border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-(--tone) hover:bg-(--tone-soft)",
                 )}
               >
+                {f.tag ? <span aria-hidden="true" className={cn("size-2 shrink-0 rounded-full", pressed ? "bg-white" : "bg-(--tone)")} /> : null}
                 {f.label}
               </button>
             );

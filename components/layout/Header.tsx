@@ -59,7 +59,7 @@ export function Header() {
           {navItems.map((item) => {
             const current = isCurrent(item.href, pathname);
             return (
-              <Link key={item.label} href={item.href} prefetch={item.prefetch} aria-current={current ? "page" : undefined} className={cn(linkBase, current ? linkActive : linkIdle)}>
+              <Link key={item.label} href={item.href} aria-current={current ? "page" : undefined} className={cn(linkBase, current ? linkActive : linkIdle)}>
                 {item.label}
               </Link>
             );
@@ -94,7 +94,6 @@ export function Header() {
               <Link
                 key={item.label}
                 href={item.href}
-                prefetch={item.prefetch}
                 onClick={() => setOpen(false)}
                 aria-current={current ? "page" : undefined}
                 className={cn(

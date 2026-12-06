@@ -4,6 +4,8 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import type { CatalogItem } from "@/data/products";
 import { productInquiryMessage, whatsappLink } from "@/data/company";
+import { cn } from "@/lib/cn";
+import { categoryToneClass } from "@/lib/tones";
 import { Icon } from "@/components/ui/Icon";
 import { useProductDialog } from "./ProductDialog";
 
@@ -16,11 +18,14 @@ export function ProductCard({ item, index = 0 }: { item: CatalogItem; index?: nu
 
   return (
     <article
-      className="flex h-full animate-surface-enter flex-col justify-between gap-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm transition-shadow duration-120 ease-state-change hover:shadow-md"
+      className={cn(
+        categoryToneClass(item.category),
+        "flex h-full animate-surface-enter flex-col justify-between gap-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg shadow-sm transition-[box-shadow,border-color] duration-120 ease-state-change hover:border-(--tone) hover:shadow-md",
+      )}
       style={{ animationDelay: `${Math.min(index, 8) * 40}ms` } as CSSProperties}
     >
       <div className="flex flex-col gap-gutter-md">
-        <div className="relative h-44 overflow-hidden rounded bg-light-surface-container-low">
+        <div className="tone-well relative h-44 overflow-hidden rounded">
           <Image
             src={item.image.src}
             alt={item.image.alt}
@@ -32,9 +37,12 @@ export function ProductCard({ item, index = 0 }: { item: CatalogItem; index?: nu
         </div>
         <div className="flex flex-col gap-gutter-xs">
           <div className="flex items-center justify-between gap-gutter-xs">
-            <span className="font-mono text-mono-sm uppercase text-light-on-surface-variant">{item.category}</span>
+            <span className="inline-flex items-center gap-1.5 font-mono text-mono-sm uppercase text-light-on-surface-variant">
+              <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-(--tone)" />
+              {item.category}
+            </span>
             {item.chip ? (
-              <span className="rounded-full bg-light-surface-container px-gutter-sm py-0.5 font-label text-label-sm text-light-primary">{item.chip}</span>
+              <span className="rounded-full bg-(--tone-soft) px-gutter-sm py-0.5 font-label text-label-sm text-(--tone-ink)">{item.chip}</span>
             ) : null}
           </div>
           <h3 className="font-title text-title-md text-light-on-surface">{item.name}</h3>

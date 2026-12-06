@@ -75,7 +75,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </a>
         <Header />
         <ProductDialogProvider>
-          <main id="main" className="flex-1">
+          <main id="main" className="flex flex-1 flex-col">
             {children}
           </main>
         </ProductDialogProvider>
