@@ -10,7 +10,7 @@ import { photos } from "./images";
 
 export type NavItem = { label: string; href: string };
 
-/** Primary navigation (design order, without the dealer section). */
+/** Primary navigation (design order). */
 export const navItems: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/products" },
@@ -21,10 +21,11 @@ export const navItems: NavItem[] = [
   { label: "User Area", href: "/user-area" },
 ];
 
-/** Footer "Navigation" column (Contact Us takes the design's dealer link slot). */
+/** Footer "Company" column. */
 export const footerNav: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "View Products", href: "/products" },
+  { label: "About", href: "/about" },
+  { label: "Feedback", href: "/feedback" },
+  { label: "Follow Us", href: "/follow-us" },
   { label: "Contact Us", href: "/contact" },
   { label: "User Area", href: "/user-area" },
 ];
@@ -33,7 +34,7 @@ export const footerNav: NavItem[] = [
 
 export type HeroSlide = {
   product: string;
-  /** Product slug, opened by "Explore details". */
+  /** Product slug; "Explore details" links to /products/[slug]. */
   slug: string;
   image: StaticImageData;
   alt: string;

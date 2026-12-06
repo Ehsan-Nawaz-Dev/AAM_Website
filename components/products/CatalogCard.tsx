@@ -2,12 +2,12 @@
 
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import type { CatalogItem } from "@/data/products";
 import { productInquiryMessage, whatsappLink } from "@/data/company";
 import { cn } from "@/lib/cn";
 import { categoryToneClass } from "@/lib/tones";
 import { Icon } from "@/components/ui/Icon";
-import { useProductDialog } from "./ProductDialog";
 
 const primaryButton =
   "inline-flex min-h-9 shrink-0 items-center gap-gutter-xs rounded bg-light-primary px-gutter-md py-gutter-xs font-label text-label-lg text-light-on-primary transition-colors duration-120 ease-state-change hover:bg-light-primary-container";
@@ -16,10 +16,9 @@ const primaryButton =
  * Product card for the products page (design: aam_power_view_products →
  * "product-card"). Where the design shows SKU, bike models and pack size,
  * this card shows the part's category and photo-based chip, and offers the
- * spec sheet or a WhatsApp inquiry instead of the dealer portal.
+ * detail page or a WhatsApp inquiry instead of the dealer portal.
  */
-export function CatalogCard({ item, index = 0 }: { item: CatalogItem; index?: number }) {
-  const { openProduct } = useProductDialog();
+export function CatalogCard({ item, index = 0, heading: Heading = "h2" }: { item: CatalogItem; index?: number; heading?: "h2" | "h3" }) {
   const inquiry = whatsappLink(productInquiryMessage(item.name));
 
   return (
@@ -51,7 +50,7 @@ export function CatalogCard({ item, index = 0 }: { item: CatalogItem; index?: nu
               <span className="rounded-full bg-(--tone-soft) px-gutter-sm py-0.5 font-label text-label-sm text-(--tone-ink)">{item.chip}</span>
             ) : null}
           </div>
-          <h2 className="font-title text-title-lg text-light-on-surface">{item.name}</h2>
+          <Heading className="font-title text-title-lg text-light-on-surface">{item.name}</Heading>
           <p className="font-body text-body-md text-light-on-surface-variant">{item.summary}</p>
         </div>
       </div>
@@ -68,9 +67,9 @@ export function CatalogCard({ item, index = 0 }: { item: CatalogItem; index?: nu
               <Icon name="whatsapp" className="text-[14px]" />
               Ask on WhatsApp<span className="sr-only"> about {item.name} (opens in a new tab)</span>
             </a>
-            <button type="button" onClick={() => openProduct(item.slug!)} aria-haspopup="dialog" className={primaryButton}>
-              View Specs<span className="sr-only"> for {item.name}</span>
-            </button>
+            <Link href={`/products/${item.slug}`} className={primaryButton}>
+              View Details<span className="sr-only"> of {item.name}</span>
+            </Link>
           </>
         ) : (
           <>

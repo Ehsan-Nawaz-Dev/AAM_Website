@@ -1,5 +1,12 @@
+import { BrandHighlights } from "@/components/home/BrandHighlights";
+import { CategoryShowcase } from "@/components/home/CategoryShowcase";
+import { CompanyIntro } from "@/components/home/CompanyIntro";
+import { DealerCta } from "@/components/home/DealerCta";
 import { Hero } from "@/components/home/Hero";
+import { Manufacturing } from "@/components/home/Manufacturing";
 import { ProductCatalog } from "@/components/home/ProductCatalog";
+import { QualityExplorer } from "@/components/home/QualityExplorer";
+import { WhyAamPower } from "@/components/home/WhyAamPower";
 import { company, socialLinks } from "@/data/company";
 
 const jsonLd = {
@@ -28,7 +35,14 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <BrandHighlights />
+      <CategoryShowcase />
       <ProductCatalog />
+      <Manufacturing />
+      <WhyAamPower />
+      <QualityExplorer />
+      <CompanyIntro />
+      <DealerCta />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
   );

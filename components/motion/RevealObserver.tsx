@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 
 /**
  * Fades `[data-reveal]` blocks in as they enter the viewport (the design's
- * 240ms "surface-enter" motion). Hidden states only apply while <html> has
+ * 240ms "surface-enter" motion), and starts `[data-reveal-stagger]` lists
+ * and `[data-reveal="clip"]` image wipes (see globals.css). Hidden states only apply while <html> has
  * the `reveal` class, which the boot script sets when motion is allowed.
  * Re-scans on every route change so client-side navigations reveal too.
  */
@@ -14,7 +15,7 @@ export function RevealObserver() {
 
   useEffect(() => {
     const root = document.documentElement;
-    const targets = document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-revealed])");
+    const targets = document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-revealed]), [data-reveal-stagger]:not([data-revealed])");
     if (!("IntersectionObserver" in window)) {
       root.classList.add("reveal-off");
       return;

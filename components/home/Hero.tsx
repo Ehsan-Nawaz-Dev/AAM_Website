@@ -12,7 +12,6 @@ import { productToneClass } from "@/lib/tones";
 import { Icon } from "@/components/ui/Icon";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Peaks } from "@/components/ui/Peaks";
-import { useProductDialog } from "@/components/products/ProductDialog";
 
 const SLIDE_SECONDS = 6.5;
 /** Slanted wipe that mirrors the slope of the AA peaks. */
@@ -32,7 +31,6 @@ export function Hero() {
   const progressRef = useRef<gsap.core.Tween | null>(null);
   const previous = useRef(0);
   const visibleRef = useRef(true);
-  const { openProduct } = useProductDialog();
 
   const goTo = useCallback((index: number) => {
     setActive((index + heroSlides.length) % heroSlides.length);
@@ -175,13 +173,13 @@ export function Hero() {
           </p>
 
           <div data-hero className="mt-9 flex flex-wrap gap-3">
-            <a href="/#products" className="btn btn-primary" onClick={(e) => scrollToHref("/#products") && e.preventDefault()}>
-              <span>Explore Our Products</span>
+            <Link href="/products" className="btn btn-primary">
+              <span>Explore Products</span>
               <Icon name="arrowForward" className="btn-icon" />
-            </a>
-            <Link href="/about" className="btn btn-outline">
-              <span>Discover {company.name}</span>
             </Link>
+            <a href="/#dealers" className="btn btn-outline" onClick={(e) => scrollToHref("/#dealers") && e.preventDefault()}>
+              <span>Become a Dealer</span>
+            </a>
           </div>
 
           {/* Slide rail */}
@@ -291,14 +289,12 @@ export function Hero() {
                   </li>
                 ))}
               </ul>
-              <button
-                type="button"
-                onClick={() => openProduct(slide.slug)}
-                aria-haspopup="dialog"
+              <Link
+                href={`/products/${slide.slug}`}
                 className="link-line mt-4 inline-flex items-center gap-2 pb-0.5 text-sm font-semibold text-(--tone-strong)"
               >
                 Explore details <Icon name="arrowForward" />
-              </button>
+              </Link>
             </div>
           </div>
         </div>

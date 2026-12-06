@@ -1,18 +1,17 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import type { Product } from "@/data/products";
 import { cn } from "@/lib/cn";
 import { categoryToneClass } from "@/lib/tones";
 import { Icon } from "@/components/ui/Icon";
-import { useProductDialog } from "./ProductDialog";
 
 /**
  * Horizontal product highlight (design: aam_power_follow_us → "Latest
- * Highlights" cards), opening the product's spec sheet.
+ * Highlights" cards), linking to the product's detail page.
  */
 export function FeaturedPartCard({ product }: { product: Product }) {
-  const { openProduct } = useProductDialog();
 
   return (
     <article
@@ -36,15 +35,13 @@ export function FeaturedPartCard({ product }: { product: Product }) {
         </span>
         <h3 className="font-title text-title-md text-light-on-surface">{product.fullName ?? product.name}</h3>
         <p className="font-body text-body-md text-light-on-surface-variant">{product.summary}</p>
-        <button
-          type="button"
-          onClick={() => openProduct(product.slug)}
-          aria-haspopup="dialog"
+        <Link
+          href={`/products/${product.slug}`}
           className="mt-gutter-xs inline-flex items-center gap-gutter-xs self-start font-label text-label-lg text-light-primary hover:underline"
         >
-          View Specs<span className="sr-only"> for {product.name}</span>
+          View Details<span className="sr-only"> of {product.name}</span>
           <Icon name="arrowForward" className="text-[16px]" />
-        </button>
+        </Link>
       </div>
     </article>
   );

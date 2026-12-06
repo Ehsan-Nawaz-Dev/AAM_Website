@@ -2,19 +2,18 @@
 
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import type { CatalogItem } from "@/data/products";
 import { productInquiryMessage, whatsappLink } from "@/data/company";
 import { cn } from "@/lib/cn";
 import { categoryToneClass } from "@/lib/tones";
 import { Icon } from "@/components/ui/Icon";
-import { useProductDialog } from "./ProductDialog";
 
 const cardButton =
   "inline-flex min-h-[40px] w-full items-center justify-center gap-gutter-xs rounded bg-light-surface-container-low font-label text-label-lg text-light-primary transition-colors duration-120 ease-state-change hover:bg-light-primary hover:text-light-on-primary";
 
 /** Product card (design component: card-elevated). */
 export function ProductCard({ item, index = 0 }: { item: CatalogItem; index?: number }) {
-  const { openProduct } = useProductDialog();
 
   return (
     <article
@@ -51,9 +50,9 @@ export function ProductCard({ item, index = 0 }: { item: CatalogItem; index?: nu
       </div>
 
       {item.slug ? (
-        <button type="button" className={cardButton} onClick={() => openProduct(item.slug!)} aria-haspopup="dialog">
-          View Specs<span className="sr-only"> for {item.name}</span>
-        </button>
+        <Link href={`/products/${item.slug}`} className={cardButton}>
+          View Details<span className="sr-only"> of {item.name}</span>
+        </Link>
       ) : (
         <a href={whatsappLink(productInquiryMessage(item.name))} target="_blank" rel="noopener noreferrer" className={cardButton}>
           <Icon name="whatsapp" className="text-[16px]" />

@@ -4,7 +4,6 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { RevealObserver } from "@/components/motion/RevealObserver";
-import { ProductDialogProvider } from "@/components/products/ProductDialog";
 import { company } from "@/data/company";
 
 const alata = Alata({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-alata" });
@@ -74,11 +73,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <Header />
-        <ProductDialogProvider>
-          <main id="main" className="flex flex-1 flex-col">
-            {children}
-          </main>
-        </ProductDialogProvider>
+        <main id="main" className="flex flex-1 flex-col">
+          {children}
+        </main>
         <Footer />
         <RevealObserver />
       </body>

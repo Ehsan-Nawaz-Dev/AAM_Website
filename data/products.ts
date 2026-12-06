@@ -289,7 +289,7 @@ export type CatalogItem = {
   summary: string;
   image: ProductImage;
   tags: string[];
-  /** Set for documented product lines: "View Specs" opens their details. */
+  /** Set for documented product lines, which have a detail page at /products/[slug]. */
   slug?: string;
 };
 
@@ -313,3 +313,6 @@ export const catalog: CatalogItem[] = [
     tags: r.tags,
   })),
 ];
+
+/** Number of catalog items carrying a category tag. */
+export const countByTag = (tag: string) => catalog.filter((c) => c.tags.includes(tag)).length;

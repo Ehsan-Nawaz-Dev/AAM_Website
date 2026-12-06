@@ -138,6 +138,7 @@
   --ease-carousel-slide: cubic-bezier(0.2, 0, 0, 1);
   --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
   --animate-surface-enter: surface-enter 240ms var(--ease-surface-enter) both;
+  --animate-menu-enter: menu-enter 240ms var(--ease-surface-enter) backwards;
 }
 
 /* Font families map to next/font variables set on <html>. */
@@ -429,6 +430,15 @@ html.reveal:not(.hero-off) [data-peaks="draw"] path {
   }
 }
 
+/* Header menu entrance. Transform only: an opacity animation inside the
+   sticky, blurred header can leave Chrome showing a half-transparent
+   panel after the animation ends. */
+@keyframes menu-enter {
+  from {
+    transform: translate3d(0, -6px, 0) scale(0.985);
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Scroll reveal (surface-enter, 240ms). `reveal` is set on <html> by */
 /* an inline script before paint, only when motion is allowed; a      */
@@ -444,6 +454,80 @@ html.reveal:not(.reveal-off) [data-reveal]:not([data-revealed]) {
   transition:
     opacity 240ms var(--ease-surface-enter),
     transform 240ms var(--ease-surface-enter);
+}
+
+/* Staggered reveal: children of [data-reveal-stagger] rise in one after
+   another. An animation (fill: backwards) rather than a transition, so it
+   leaves hover transitions and transforms on the children untouched. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+}
+html.reveal:not(.reveal-off) [data-reveal-stagger]:not([data-revealed]) > * {
+  opacity: 0;
+}
+html.reveal:not(.reveal-off) [data-reveal-stagger][data-revealed] > * {
+  animation: rise-in 520ms var(--ease-expo) backwards;
+}
+[data-reveal-stagger] > :nth-child(2) { animation-delay: 70ms; }
+[data-reveal-stagger] > :nth-child(3) { animation-delay: 140ms; }
+[data-reveal-stagger] > :nth-child(4) { animation-delay: 210ms; }
+[data-reveal-stagger] > :nth-child(5) { animation-delay: 280ms; }
+[data-reveal-stagger] > :nth-child(6) { animation-delay: 350ms; }
+[data-reveal-stagger] > :nth-child(n + 7) { animation-delay: 420ms; }
+
+/* Image reveal: the frame wipes open from the bottom while the photo
+   settles from a slight zoom. */
+[data-reveal="clip"] {
+  transition: clip-path 900ms var(--ease-expo);
+}
+[data-reveal="clip"] img:not(.parallax) {
+  transition:
+    transform 1200ms var(--ease-expo),
+    scale 700ms var(--ease-expo);
+}
+html.reveal:not(.reveal-off) [data-reveal="clip"]:not([data-revealed]) {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(100% 0 0 0);
+}
+html.reveal:not(.reveal-off) [data-reveal="clip"]:not([data-revealed]) img:not(.parallax) {
+  transform: scale(1.12);
+}
+
+/* Parallax: the photo drifts inside its frame as the frame crosses the
+   viewport. Scroll-driven, so it costs no JavaScript; browsers without
+   view timelines (and reduced motion) show the photo still. */
+@keyframes parallax-drift {
+  from {
+    transform: translate3d(0, -5%, 0) scale(1.12);
+  }
+  to {
+    transform: translate3d(0, 5%, 0) scale(1.12);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax {
+      animation: parallax-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+/* Page transition on client-side navigation (see app/template.tsx). */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter {
+    animation: page-enter 350ms var(--ease-surface-enter) backwards;
+  }
 }
 
 /* Moving product cards ("Top Selling Products"). The track holds two equal
@@ -490,10 +574,3 @@ html.reveal:not(.reveal-off) [data-reveal]:not([data-revealed]) {
   }
 }
 
-/* Product detail dialog */
-dialog.product-dialog[open] .product-dialog-panel {
-  animation: surface-enter 240ms var(--ease-surface-enter) both;
-}
-dialog.product-dialog::backdrop {
-  background: rgb(26 27 32 / 0.55);
-}

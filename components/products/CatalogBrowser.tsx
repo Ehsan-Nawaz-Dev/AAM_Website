@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { Suspense, useEffect, useId, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { catalog } from "@/data/products";
 import { catalogFilters } from "@/data/content";
 import { productInquiryMessage, whatsappLink } from "@/data/company";
@@ -21,6 +22,25 @@ const normalise = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[
 
 const chipBase =
   "inline-flex min-h-9 items-center gap-gutter-xs rounded-full border px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-120 ease-state-change";
+
+const validTag = (value: string | null) => (catalogFilters.some((f) => f.tag === value) ? value : null);
+
+/** Mirrors ?category= into the browser's state (links from the header menu and home categories). */
+function CategoryParam({ onChange }: { onChange: (tag: string | null) => void }) {
+  const category = useSearchParams().get("category");
+  useEffect(() => {
+    onChange(validTag(category));
+  }, [category, onChange]);
+  return null;
+}
+
+/** Writes the active category to the URL so filtered views can be shared. */
+function writeCategory(tag: string | null) {
+  const url = new URL(window.location.href);
+  if (tag) url.searchParams.set("category", tag);
+  else url.searchParams.delete("category");
+  window.history.replaceState(null, "", url);
+}
 
 /**
  * Search, sort and category filters over the AAM POWER catalog
@@ -51,13 +71,22 @@ export function CatalogBrowser() {
     query.trim() ? ` matching “${query.trim()}”` : ""
   }`;
 
+  const chooseTag = (next: string | null) => {
+    setTag(next);
+    writeCategory(next);
+  };
+
   const clear = () => {
     setQuery("");
-    setTag(null);
+    chooseTag(null);
   };
 
   return (
     <>
+      <Suspense fallback={null}>
+        <CategoryParam onChange={setTag} />
+      </Suspense>
+
       {/* Search & Filter Bar */}
       <section
         aria-label="Search and filter spare parts"
@@ -115,7 +144,7 @@ export function CatalogBrowser() {
                 type="button"
                 aria-pressed={pressed}
                 aria-controls="product-grid"
-                onClick={() => setTag(f.tag === null || pressed ? null : f.tag)}
+                onClick={() => chooseTag(f.tag === null || pressed ? null : f.tag)}
                 className={cn(
                   chipBase,
                   f.tag && tagToneClass(f.tag),
