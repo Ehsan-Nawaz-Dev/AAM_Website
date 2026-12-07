@@ -116,7 +116,7 @@ export default function AboutPage() {
               Why Choose AAM POWER
             </h2>
             <p className="mt-1 font-body text-body-md text-light-on-surface-variant">
-              “{company.slogan.replace(/\.$/, "")}” — the promise printed on AAM POWER packaging.
+              “{company.slogan}”
             </p>
           </div>
           <div className="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-3" data-reveal>

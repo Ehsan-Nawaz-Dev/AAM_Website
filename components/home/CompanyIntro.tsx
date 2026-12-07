@@ -50,7 +50,6 @@ export function CompanyIntro() {
           </h2>
           <blockquote className="border-l-4 border-light-secondary pl-gutter-md">
             <p className="font-display text-headline-md text-light-secondary md:text-headline-lg">“{company.slogan}”</p>
-            <footer className="mt-1 font-mono text-mono-sm uppercase text-light-on-surface-variant">Printed on AAM POWER packaging</footer>
           </blockquote>
           <p className="text-pretty font-body text-body-lg text-light-on-surface-variant">
             {company.mark} makes motorcycle spare parts in {company.location.city}, {company.location.country}. The range covers braking, engine,
