@@ -7,6 +7,7 @@ import { Manufacturing } from "@/components/home/Manufacturing";
 import { ProductCatalog } from "@/components/home/ProductCatalog";
 import { QualityExplorer } from "@/components/home/QualityExplorer";
 import { StoreCta } from "@/components/home/StoreCta";
+import { VideoGallery } from "@/components/home/VideoGallery";
 import { WhyAamPower } from "@/components/home/WhyAamPower";
 import { company, socialLinks } from "@/data/company";
 
@@ -41,6 +42,7 @@ export default function HomePage() {
       <ProductCatalog />
       <StoreCta />
       <Manufacturing />
+      <VideoGallery />
       <WhyAamPower />
       <QualityExplorer />
       <CompanyIntro />

@@ -1,3 +1,4 @@
+import { Journey } from "@/components/about/Journey";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -108,6 +109,8 @@ export default function AboutPage() {
             </div>
           ))}
         </section>
+
+        <Journey />
 
         {/* Quality Pillars */}
         <section aria-labelledby="pillars-title" className="pb-section pt-gutter-md">
