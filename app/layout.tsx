@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Alata, Instrument_Sans, Red_Hat_Mono } from "next/font/google";
 import "./globals.css";
+import { BrandWatermark } from "@/components/layout/BrandWatermark";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { RevealObserver } from "@/components/motion/RevealObserver";
@@ -66,7 +67,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script id="reveal-boot" dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
-      <body className="flex min-h-screen flex-col bg-light-surface font-body text-light-on-surface">
+      <body className="isolate flex min-h-screen flex-col bg-light-surface font-body text-light-on-surface">
+        <BrandWatermark />
         <a
           href="#main"
           className="sr-only z-50 rounded bg-light-primary px-gutter-md py-gutter-sm font-label text-label-lg text-light-on-primary focus:not-sr-only focus:fixed focus:left-gutter-md focus:top-gutter-md"
