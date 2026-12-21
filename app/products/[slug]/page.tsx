@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CatalogCard } from "@/components/products/CatalogCard";
 import { ProductGallery } from "@/components/products/ProductGallery";
-import { buttonOutline, buttonPrimary } from "@/components/ui/button-styles";
+import { buttonOutline, buttonPrimary, buttonSecondary } from "@/components/ui/button-styles";
 import { Icon } from "@/components/ui/Icon";
-import { company, productInquiryMessage, whatsappLink } from "@/data/company";
+import { company, productInquiryMessage, storeLink, whatsappLink } from "@/data/company";
 import { catalog, productBySlug, products } from "@/data/products";
 import { cn } from "@/lib/cn";
 import { categoryToneClass } from "@/lib/tones";
@@ -96,6 +96,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <p className="font-body text-body-lg text-light-on-surface-variant">{product.description}</p>
             {product.note ? <p className="font-body text-body-md text-light-on-surface-variant">{product.note}</p> : null}
             <div className="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+              <a href={storeLink(`/products/${product.slug}`)} className={buttonSecondary}>
+                <Icon name="cart" className="text-[18px]" />
+                Buy Online
+              </a>
               <a href={whatsappLink(productInquiryMessage(product.name))} target="_blank" rel="noopener noreferrer" className={buttonPrimary}>
                 <Icon name="whatsapp" className="text-[18px]" />
                 Inquire on WhatsApp
@@ -105,6 +109,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 Become a Dealer
               </Link>
             </div>
+            <p className="font-body text-body-md text-light-on-surface-variant">
+              Buy online at the{" "}
+              <a href={storeLink()} className="text-light-primary underline-offset-2 hover:underline">
+                AAM POWER Online Store
+              </a>{" "}
+              and pay cash on delivery.
+            </p>
           </div>
         </div>
 

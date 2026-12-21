@@ -14,7 +14,10 @@ export const company = {
   tagline: "Motorcycle Spare Parts",
   /** Printed on AAM POWER packaging ("We believe in quality."). */
   slogan: "We believe in quality.",
-  url: "https://aampower.com.pk",
+  /** This brand website's address; NEXT_PUBLIC_SITE_URL overrides it at build time (e.g. a test address). */
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://aampower.com.pk",
+  /** The AAM POWER online store, a separate site; NEXT_PUBLIC_STORE_URL overrides it. */
+  storeUrl: process.env.NEXT_PUBLIC_STORE_URL || "https://store.aampower.com",
   location: {
     label: "Visit Us",
     address: "Bahar Chowk, Masoom Shah Road, Writers Colony, Multan",
@@ -60,3 +63,10 @@ export function productInquiryMessage(product?: string): string {
     ? `Hello AAM POWER, I would like to know more about your ${product}.`
     : "Hello AAM POWER, I would like to make a product inquiry.";
 }
+
+/** A page of the online store, e.g. storeLink("/deals"). */
+export const storeLink = (path = "/") => `${company.storeUrl}${path === "/" ? "" : path}`;
+
+/** Where to buy a catalog part online: its store page, or its category in the store. */
+export const buyOnlineLink = (item: { slug?: string; tags: string[] }) =>
+  item.slug ? storeLink(`/products/${item.slug}`) : storeLink(item.tags[0] ? `/products?category=${item.tags[0]}` : "/products");

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { catalogFilters, footerNav } from "@/data/content";
+import { catalogFilters, footerNav, storeNav } from "@/data/content";
 import { company, socialLinks, whatsappLink } from "@/data/company";
 import { countByTag } from "@/data/products";
 import { cn } from "@/lib/cn";
@@ -89,6 +89,16 @@ export function Footer() {
                 <Link href={item.href} className={footerLink}>
                   {item.label}
                 </Link>
+              </li>
+            ))}
+          </ul>
+          <span className={cn(heading, "mt-gutter-lg")}>Online Store</span>
+          <ul className="flex flex-col gap-gutter-xs">
+            {storeNav.map((item) => (
+              <li key={item.label}>
+                <a href={item.href} className={footerLink}>
+                  {item.label}
+                </a>
               </li>
             ))}
           </ul>

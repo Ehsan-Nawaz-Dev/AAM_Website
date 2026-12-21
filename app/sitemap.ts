@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 import { company } from "@/data/company";
 import { products } from "@/data/products";
 
+/** Built once into a plain file (the site is served as plain files). */
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: company.url, changeFrequency: "monthly", priority: 1 },

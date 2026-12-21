@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { CatalogItem } from "@/data/products";
-import { productInquiryMessage, whatsappLink } from "@/data/company";
+import { buyOnlineLink, productInquiryMessage, whatsappLink } from "@/data/company";
 import { cn } from "@/lib/cn";
 import { categoryToneClass } from "@/lib/tones";
 import { Icon } from "@/components/ui/Icon";
@@ -56,29 +56,19 @@ export function CatalogCard({ item, index = 0, heading: Heading = "h2" }: { item
       </div>
 
       <div className="flex items-center justify-between gap-gutter-sm border-t border-light-outline-variant pt-gutter-sm">
+        <a href={buyOnlineLink(item)} className="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-secondary hover:underline">
+          <Icon name="cart" className="text-[15px]" />
+          Buy Online<span className="sr-only"> {item.name} at the AAM POWER store</span>
+        </a>
         {item.slug ? (
-          <>
-            <a
-              href={inquiry}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary hover:underline"
-            >
-              <Icon name="whatsapp" className="text-[14px]" />
-              Ask on WhatsApp<span className="sr-only"> about {item.name} (opens in a new tab)</span>
-            </a>
-            <Link href={`/products/${item.slug}`} className={primaryButton}>
-              View Details<span className="sr-only"> of {item.name}</span>
-            </Link>
-          </>
+          <Link href={`/products/${item.slug}`} className={primaryButton}>
+            View Details<span className="sr-only"> of {item.name}</span>
+          </Link>
         ) : (
-          <>
-            <span className="font-label text-label-sm text-light-primary">Details on request</span>
-            <a href={inquiry} target="_blank" rel="noopener noreferrer" className={primaryButton}>
-              <Icon name="whatsapp" className="text-[14px]" />
-              Inquire<span className="sr-only"> about {item.name} on WhatsApp (opens in a new tab)</span>
-            </a>
-          </>
+          <a href={inquiry} target="_blank" rel="noopener noreferrer" className={primaryButton}>
+            <Icon name="whatsapp" className="text-[14px]" />
+            Inquire<span className="sr-only"> about {item.name} on WhatsApp (opens in a new tab)</span>
+          </a>
         )}
       </div>
     </article>

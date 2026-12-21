@@ -73,6 +73,20 @@ const stroke = {
       <path d="m4 7.5 8 4 8-4M12 11.5v9" />
     </>
   ),
+  cart: (
+    <>
+      <path d="M3 4h2.2l2.3 10.6a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.4-1.1L20.5 8H6.1" />
+      <circle cx="9.5" cy="19.5" r="1.3" />
+      <circle cx="17" cy="19.5" r="1.3" />
+    </>
+  ),
+  cash: (
+    <>
+      <rect x="3" y="6.5" width="18" height="11" rx="1.5" />
+      <circle cx="12" cy="12" r="2.5" />
+      <path d="M6.5 9.5v5M17.5 9.5v5" />
+    </>
+  ),
   lock: (
     <>
       <rect x="5.5" y="10.5" width="13" height="9.5" rx="1.5" />

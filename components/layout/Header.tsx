@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { brand } from "@/data/images";
 import { catalogFilters, navItems } from "@/data/content";
-import { company, whatsappLink } from "@/data/company";
+import { company, storeLink, whatsappLink } from "@/data/company";
 import { countByTag, products } from "@/data/products";
 import { cn } from "@/lib/cn";
 import { categoryToneClass, tagToneClass } from "@/lib/tones";
@@ -185,7 +185,7 @@ export function Header() {
       <div className="page-container flex h-16 items-center justify-between gap-gutter-md">
         <Link href="/" className="flex shrink-0 items-center gap-gutter-sm" aria-label={`${company.name} — Home`}>
           <Image src={brand.logo} alt="" preload sizes="72px" className="h-10 w-auto object-contain" />
-          <span className="hidden border-l border-light-outline-variant pl-gutter-sm font-label text-label-sm text-light-secondary sm:inline-block">
+          <span className="hidden border-l border-light-outline-variant pl-gutter-sm font-label text-label-sm text-light-secondary sm:inline-block lg:hidden xl:inline-block">
             {company.tagline}
           </span>
         </Link>
@@ -202,13 +202,22 @@ export function Header() {
           })}
         </nav>
 
-        <Link
-          href="/#dealers"
-          onClick={toDealers}
-          className="hidden min-h-10 shrink-0 items-center gap-gutter-xs rounded bg-light-secondary px-gutter-md font-label text-label-lg text-light-on-secondary transition-colors duration-120 ease-state-change hover:bg-light-secondary-container xl:inline-flex"
-        >
-          Become a Dealer
-        </Link>
+        <div className="hidden shrink-0 items-center gap-gutter-sm lg:flex">
+          <a
+            href={storeLink()}
+            className="inline-flex min-h-10 items-center gap-gutter-xs rounded bg-light-primary px-gutter-md font-label text-label-lg text-light-on-primary transition-colors duration-120 ease-state-change hover:bg-light-primary-container"
+          >
+            <Icon name="cart" className="text-[18px]" />
+            Shop Online
+          </a>
+          <Link
+            href="/#dealers"
+            onClick={toDealers}
+            className="hidden min-h-10 items-center gap-gutter-xs rounded bg-light-secondary px-gutter-md font-label text-label-lg text-light-on-secondary transition-colors duration-120 ease-state-change hover:bg-light-secondary-container xl:inline-flex"
+          >
+            Become a Dealer
+          </Link>
+        </div>
 
         <div className="flex items-center gap-gutter-sm lg:hidden">
           <button
@@ -277,6 +286,13 @@ export function Header() {
           })}
         </nav>
         <div className="mt-gutter-md grid grid-cols-1 gap-gutter-sm border-t border-light-outline-variant pt-gutter-md sm:grid-cols-2">
+          <a
+            href={storeLink()}
+            className="inline-flex min-h-[44px] items-center justify-center gap-gutter-sm rounded bg-light-primary px-gutter-lg font-label text-label-lg text-light-on-primary hover:bg-light-primary-container sm:col-span-2"
+          >
+            <Icon name="cart" className="text-[18px]" />
+            Shop Online
+          </a>
           <Link
             href="/#dealers"
             onClick={toDealers}

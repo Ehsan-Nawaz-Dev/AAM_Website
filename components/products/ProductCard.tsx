@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { CatalogItem } from "@/data/products";
-import { productInquiryMessage, whatsappLink } from "@/data/company";
+import { buyOnlineLink, productInquiryMessage, whatsappLink } from "@/data/company";
 import { cn } from "@/lib/cn";
 import { categoryToneClass } from "@/lib/tones";
 import { Icon } from "@/components/ui/Icon";
@@ -49,16 +49,22 @@ export function ProductCard({ item, index = 0 }: { item: CatalogItem; index?: nu
         </div>
       </div>
 
-      {item.slug ? (
-        <Link href={`/products/${item.slug}`} className={cardButton}>
-          View Details<span className="sr-only"> of {item.name}</span>
-        </Link>
-      ) : (
-        <a href={whatsappLink(productInquiryMessage(item.name))} target="_blank" rel="noopener noreferrer" className={cardButton}>
-          <Icon name="whatsapp" className="text-[16px]" />
-          Inquire on WhatsApp<span className="sr-only"> about {item.name} (opens in a new tab)</span>
+      <div className="flex flex-col gap-gutter-xs">
+        {item.slug ? (
+          <Link href={`/products/${item.slug}`} className={cardButton}>
+            View Details<span className="sr-only"> of {item.name}</span>
+          </Link>
+        ) : (
+          <a href={whatsappLink(productInquiryMessage(item.name))} target="_blank" rel="noopener noreferrer" className={cardButton}>
+            <Icon name="whatsapp" className="text-[16px]" />
+            Inquire on WhatsApp<span className="sr-only"> about {item.name} (opens in a new tab)</span>
+          </a>
+        )}
+        <a href={buyOnlineLink(item)} className="inline-flex items-center justify-center gap-gutter-xs py-1 font-label text-label-sm text-light-secondary hover:underline">
+          <Icon name="cart" className="text-[15px]" />
+          Buy Online<span className="sr-only"> {item.name} at the AAM POWER store</span>
         </a>
-      )}
+      </div>
     </article>
   );
 }

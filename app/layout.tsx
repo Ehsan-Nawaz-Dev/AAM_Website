@@ -36,7 +36,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: { type: "website", url: "/", siteName: "AAM Power", title, description, locale: "en_PK" },
   twitter: { card: "summary_large_image", title, description },
-  robots: { index: true, follow: true },
+  // NEXT_PUBLIC_SITE_NOINDEX=1 keeps a test copy of the site out of search engines.
+  robots: process.env.NEXT_PUBLIC_SITE_NOINDEX === "1" ? { index: false, follow: false } : { index: true, follow: true },
   formatDetection: { telephone: false, address: false, email: false },
 };
 

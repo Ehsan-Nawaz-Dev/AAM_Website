@@ -6,6 +6,7 @@ import { Hero } from "@/components/home/Hero";
 import { Manufacturing } from "@/components/home/Manufacturing";
 import { ProductCatalog } from "@/components/home/ProductCatalog";
 import { QualityExplorer } from "@/components/home/QualityExplorer";
+import { StoreCta } from "@/components/home/StoreCta";
 import { WhyAamPower } from "@/components/home/WhyAamPower";
 import { company, socialLinks } from "@/data/company";
 
@@ -38,6 +39,7 @@ export default function HomePage() {
       <BrandHighlights />
       <CategoryShowcase />
       <ProductCatalog />
+      <StoreCta />
       <Manufacturing />
       <WhyAamPower />
       <QualityExplorer />

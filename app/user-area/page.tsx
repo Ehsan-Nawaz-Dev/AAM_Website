@@ -3,25 +3,25 @@ import Link from "next/link";
 import { buttonOutline } from "@/components/ui/button-styles";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Peaks } from "@/components/ui/Peaks";
-import { whatsappLink } from "@/data/company";
+import { storeLink, whatsappLink } from "@/data/company";
 
 export const metadata: Metadata = {
   title: "User Area",
-  description: "Orders and spare-part inquiries for AAM POWER customers.",
+  description: "Order AAM POWER spare parts online, track your order, or ask about a part on WhatsApp.",
   alternates: { canonical: "/user-area" },
   robots: { index: false, follow: true },
 };
 
 const help: { icon: IconName; text: string }[] = [
-  { icon: "inventory", text: "Check spare-part availability" },
-  { icon: "camera", text: "Send photos to identify a part" },
-  { icon: "description", text: "Ask for product details" },
+  { icon: "cart", text: "Order parts online at the AAM POWER store" },
+  { icon: "cash", text: "Pay cash when your parcel arrives" },
+  { icon: "camera", text: "Send photos on WhatsApp to identify a part" },
 ];
 
 /**
- * User Area (design: power_website_redesign/aam_power_user_area). The site
- * has no account system yet, so instead of the design's sign-in form this
- * page says so and points to WhatsApp, the company's verified channel.
+ * User Area (design: power_website_redesign/aam_power_user_area). Orders
+ * live in the separate online store, so instead of the design's sign-in form
+ * this page points to the store (shop, track an order) and to WhatsApp.
  */
 export default function UserAreaPage() {
   return (
@@ -41,7 +41,7 @@ export default function UserAreaPage() {
             </span>
             <h1 className="text-balance font-display text-headline-lg-mobile md:text-headline-lg">Orders &amp; Part Inquiries</h1>
             <p className="text-pretty font-body text-body-md opacity-90">
-              Online accounts are not open yet. Until then, our team handles orders and part questions directly on WhatsApp.
+              Order AAM POWER spare parts at our online store and pay cash on delivery. Our team also answers part questions on WhatsApp.
             </p>
           </div>
           <ul className="flex flex-col gap-gutter-md">
@@ -65,20 +65,31 @@ export default function UserAreaPage() {
           <span aria-hidden="true" className="brand-stripe absolute inset-x-0 top-0 h-1" />
           <div className="flex items-start gap-gutter-md">
             <span className="inline-flex size-11 shrink-0 items-center justify-center rounded bg-light-surface-container text-[22px] text-light-primary">
-              <Icon name="lock" />
+              <Icon name="cart" />
             </span>
             <div>
               <h2 id="signin-title" className="font-headline text-headline-md text-light-on-surface">
-                Sign-In Coming Soon
+                Order Online
               </h2>
               <p className="mt-1 font-body text-body-md text-light-on-surface-variant">
-                Sign-in is not available on this website yet. For orders, availability and product questions, message us on WhatsApp.
+                Orders are placed and tracked at the AAM POWER Online Store. No account is needed: track an order with its number and your mobile
+                number.
               </p>
             </div>
           </div>
           <div className="flex flex-col gap-gutter-sm">
             <a
-              href={whatsappLink("Hello AAM POWER, I would like to place an order / ask about a part.")}
+              href={storeLink("/products")}
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-gutter-sm rounded bg-light-secondary px-gutter-lg py-gutter-sm font-label text-label-lg text-light-on-secondary transition-colors duration-120 ease-state-change hover:bg-light-secondary-container"
+            >
+              <Icon name="cart" className="text-[18px]" />
+              Shop at the Online Store
+            </a>
+            <a href={storeLink("/track")} className={`${buttonOutline} w-full`}>
+              Track Your Order
+            </a>
+            <a
+              href={whatsappLink("Hello AAM POWER, I would like to ask about a part.")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[44px] w-full items-center justify-center gap-gutter-sm rounded bg-whatsapp px-gutter-lg py-gutter-sm font-label text-label-lg text-white transition-colors duration-120 ease-state-change hover:bg-[#116b33]"
@@ -87,10 +98,6 @@ export default function UserAreaPage() {
               Chat on WhatsApp
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
-            <Link href="/products" className={`${buttonOutline} w-full`}>
-              Browse Spare Parts
-              <Icon name="arrowForward" className="text-[18px]" />
-            </Link>
           </div>
           <div className="flex flex-col justify-between gap-gutter-sm border-t border-light-outline-variant pt-gutter-md sm:flex-row sm:items-center">
             <span className="font-body text-body-md text-light-on-surface-variant">Have a question about a part?</span>

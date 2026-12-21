@@ -1,11 +1,18 @@
 import type { NextConfig } from "next";
 
+/**
+ * The AAM POWER brand website is built as plain files (`npm run build` → out/)
+ * that any web host can serve; it has no server, database or admin panel.
+ * Shopping happens in the separate online store (company.storeUrl).
+ */
 const nextConfig: NextConfig = {
+  output: "export",
+  // Pages as folders (about/index.html), so every host serves /about/ without rewrite rules.
+  trailingSlash: true,
   poweredByHeader: false,
   images: {
-    formats: ["image/avif", "image/webp"],
-    // Photographs use 75; transparent product cut-outs use 85 to keep edges crisp.
-    qualities: [75, 85],
+    // No image server for plain files: photos are served as prepared in assets/images (scripts/prepare-images.mjs).
+    unoptimized: true,
   },
 };
 

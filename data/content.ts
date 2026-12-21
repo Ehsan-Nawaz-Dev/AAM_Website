@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import { storeLink } from "./company";
 import { photos } from "./images";
 
 /**
@@ -28,6 +29,14 @@ export const footerNav: NavItem[] = [
   { label: "Follow Us", href: "/follow-us" },
   { label: "Contact Us", href: "/contact" },
   { label: "User Area", href: "/user-area" },
+];
+
+/** Footer "Online Store" column: pages of the separate store site. */
+export const storeNav: NavItem[] = [
+  { label: "Shop Online", href: storeLink("/products") },
+  { label: "Today's Deals", href: storeLink("/deals") },
+  { label: "News & Offers", href: storeLink("/posts") },
+  { label: "Track Your Order", href: storeLink("/track") },
 ];
 
 /* Hero carousel ------------------------------------------------------- */
