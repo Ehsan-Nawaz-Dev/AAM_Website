@@ -30,9 +30,9 @@ export const company = {
     geo: { lat: 30.20023, lng: 71.4943242 },
   },
   whatsapp: {
-    display: "0310 7479999",
-    international: "+92 310 7479999",
-    number: "923107479999",
+    display: "0321 8630227",
+    international: "+92 321 8630227",
+    number: "923218630227",
   },
 } as const;
 
