@@ -13,7 +13,7 @@ export function Journey() {
         <h2 id="journey-title" className="font-headline text-headline-lg-mobile text-light-on-surface md:text-headline-lg">
           Our Journey
         </h2>
-        <p className="mt-1 font-body text-body-md text-light-on-surface-variant">How AAM POWER grew, year by year.</p>
+        <p className="mt-1 font-body text-body-md text-light-on-surface-variant">Milestones and moments from AAM POWER, year by year.</p>
       </div>
       <ol className="relative flex flex-col gap-gutter-lg before:absolute before:inset-y-2 before:start-[19px] before:w-0.5 before:bg-light-outline-variant md:before:start-1/2 md:before:-translate-x-1/2">
         {journey.map((m, i) => (
