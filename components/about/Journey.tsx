@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { journey } from "@/data/journey";
 import { cn } from "@/lib/cn";
 import { toneClass, type Tone } from "@/lib/tones";
@@ -28,10 +29,19 @@ export function Journey() {
             />
             <article
               className={cn(
-                "flex flex-col gap-gutter-xs rounded-md border border-t-[3px] border-light-outline-variant border-t-(--tone) bg-light-surface-container-lowest p-gutter-lg shadow-sm",
+                "flex flex-col gap-gutter-xs overflow-hidden rounded-md border border-t-[3px] border-light-outline-variant border-t-(--tone) bg-light-surface-container-lowest p-gutter-lg shadow-sm",
                 i % 2 === 0 ? "md:col-start-1 md:me-gutter-xl" : "md:col-start-2 md:ms-gutter-xl",
               )}
             >
+              {m.image ? (
+                <Image
+                  src={m.image.src}
+                  alt={m.image.alt}
+                  placeholder="blur"
+                  sizes="(min-width: 768px) 560px, 92vw"
+                  className="-mx-gutter-lg -mt-gutter-lg mb-gutter-xs aspect-video h-auto w-[calc(100%+2*var(--spacing-gutter-lg))] max-w-none object-cover"
+                />
+              ) : null}
               <span className="font-display text-headline-lg-mobile text-(--tone-strong)">{m.year}</span>
               <h3 className="font-title text-title-lg text-light-on-surface">{m.title}</h3>
               <p className="font-body text-body-md text-light-on-surface-variant">{m.text}</p>
